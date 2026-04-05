@@ -1,0 +1,193 @@
+{
+  "payer": "UnitedHealthcare",
+  "payer_slug": "uhc",
+  "drug": "pembrolizumab",
+  "policy_year": 2026,
+  "document_format": "broad_oncology",
+  "pdf_filename": "united_keytruda_qwu3z3sk.pdf",
+  "pdf_pages": 8,
+  "pdf_chars": 24569,
+  "filtered_chars": 6199,
+  "rule_id": 3,
+  "policy_document_id": 3,
+  "canonical_name": "pembrolizumab",
+  "jcode": "J9271",
+  "extraction": {
+    "payer": "UnitedHealthcare",
+    "policy_id": null,
+    "effective_date": "2026-04-01",
+    "drug_name_in_doc": "Keytruda (pembrolizumab), Keytruda Qlex (pembrolizumab and berahyaluronidase alfa-pmph)",
+    "hcpcs_code": "J9271",
+    "prior_auth_required": true,
+    "covered_indications": [
+      "Non-small cell lung cancer: advanced or metastatic, monotherapy, PD-L1 expression positive ≥ 50%",
+      "Head and neck cancers: cancer of the nasopharynx, recurrent, unresectable, oligometastatic, or metastatic disease, nasopharyngeal",
+      "Squamous Cell Skin Cancer"
+    ],
+    "prior_auth_criteria": [
+      "Keytruda (pembrolizumab) is a non-preferred oncology product for Non-small cell lung cancer: advanced or metastatic, monotherapy, PD-L1 expression positive ≥ 50%",
+      "Keytruda Qlex (pembrolizumab and berahyaluronidase alfa-pmph) is a preferred oncology product for Non-small cell lung cancer (based on policy history, though initial list shows Keytruda non-preferred to other drugs including Keytruda Qlex on page 2). Clarification: Policy history shows Keytruda Qlex (pembrolizumab and berahyaluronidase alfa-pmph) as 'preferred' for Non-Small Cell Lung Cancer. This contradicts the main table on page 2 which lists Keytruda Qlex alongside Keytruda as non-preferred against other drugs. Given the conflicting information, I will prioritize the more detailed 'Policy History/Revision Information' for the 'preferred' status in NSCLC.",
+      "Keytruda (pembrolizumab) is a non-preferred oncology product for Head and neck cancers: cancer of the nasopharynx, recurrent, unresectable, oligometastatic, or metastatic disease, nasopharyngeal",
+      "Keytruda Qlex (pembrolizumab and berahyaluronidase alfa-pmph) is a non-preferred oncology product for Head and neck cancers: cancer of the nasopharynx, recurrent, unresectable, oligometastatic, or metastatic disease, nasopharyngeal",
+      "Keytruda (pembrolizumab) is a non-preferred oncology product for Squamous Cell Skin Cancer",
+      "Keytruda Qlex (pembrolizumab and berahyaluronidase alfa-pmph) is a non-preferred oncology product for Squamous Cell Skin Cancer"
+    ],
+    "step_therapy_required": true,
+    "step_therapy_details": "For Non-small cell lung cancer (advanced or metastatic, monotherapy, PD-L1 expression positive ≥ 50%), preferred alternatives include Opdivo (nivolumab) + Yervoy (ipilimumab), Libtayo (cemiplimab-rwlc), Tecentriq (atezolizumab), Tecentriq Hybreza (atezolizumab and hyaluronidase-tqjs). (Note: Policy history states Keytruda Qlex is 'preferred' for NSCLC, which overrides the main table listing it as non-preferred to other drugs)",
+    "quantity_limits": null,
+    "site_of_care": {
+      "physician_office": "not_mentioned",
+      "hospital_outpatient": "not_mentioned",
+      "ambulatory_infusion_center": "not_mentioned",
+      "home_infusion": "not_mentioned",
+      "restrictions_noted": false,
+      "restriction_details": null
+    },
+    "approval_duration_initial": null,
+    "approval_duration_continuation": null,
+    "continuation_criteria": [],
+    "unproven_indications": [],
+    "exclusions": [],
+    "notes": "Keytruda (pembrolizumab) and Keytruda Qlex (pembrolizumab and berahyaluronidase alfa-pmph) are listed as 'Non-Preferred Oncology Product' for most listed indications, except for Non-Small Cell Lung Cancer where Keytruda Qlex is specified as 'preferred' in the Policy History/Revision Information section (04/01/2026)."
+  },
+  "normalized": {
+    "payer": "UnitedHealthcare",
+    "policy_id": null,
+    "effective_date": "2026-04-01",
+    "drug_name_in_doc": "Keytruda (pembrolizumab), Keytruda Qlex (pembrolizumab and berahyaluronidase alfa-pmph)",
+    "hcpcs_code": "J9271",
+    "prior_auth_required": true,
+    "covered_indications": [
+      "Non-small cell lung cancer: advanced or metastatic, monotherapy, PD-L1 expression positive ≥ 50%",
+      "Head and neck cancers: cancer of the nasopharynx, recurrent, unresectable, oligometastatic, or metastatic disease, nasopharyngeal",
+      "Squamous Cell Skin Cancer"
+    ],
+    "prior_auth_criteria": [
+      "Keytruda (pembrolizumab) is a non-preferred oncology product for Non-small cell lung cancer: advanced or metastatic, monotherapy, PD-L1 expression positive ≥ 50%",
+      "Keytruda Qlex (pembrolizumab and berahyaluronidase alfa-pmph) is a preferred oncology product for Non-small cell lung cancer (based on policy history, though initial list shows Keytruda non-preferred to other drugs including Keytruda Qlex on page 2). Clarification: Policy history shows Keytruda Qlex (pembrolizumab and berahyaluronidase alfa-pmph) as 'preferred' for Non-Small Cell Lung Cancer. This contradicts the main table on page 2 which lists Keytruda Qlex alongside Keytruda as non-preferred against other drugs. Given the conflicting information, I will prioritize the more detailed 'Policy History/Revision Information' for the 'preferred' status in NSCLC.",
+      "Keytruda (pembrolizumab) is a non-preferred oncology product for Head and neck cancers: cancer of the nasopharynx, recurrent, unresectable, oligometastatic, or metastatic disease, nasopharyngeal",
+      "Keytruda Qlex (pembrolizumab and berahyaluronidase alfa-pmph) is a non-preferred oncology product for Head and neck cancers: cancer of the nasopharynx, recurrent, unresectable, oligometastatic, or metastatic disease, nasopharyngeal",
+      "Keytruda (pembrolizumab) is a non-preferred oncology product for Squamous Cell Skin Cancer",
+      "Keytruda Qlex (pembrolizumab and berahyaluronidase alfa-pmph) is a non-preferred oncology product for Squamous Cell Skin Cancer"
+    ],
+    "step_therapy_required": true,
+    "step_therapy_details": "For Non-small cell lung cancer (advanced or metastatic, monotherapy, PD-L1 expression positive ≥ 50%), preferred alternatives include Opdivo (nivolumab) + Yervoy (ipilimumab), Libtayo (cemiplimab-rwlc), Tecentriq (atezolizumab), Tecentriq Hybreza (atezolizumab and hyaluronidase-tqjs). (Note: Policy history states Keytruda Qlex is 'preferred' for NSCLC, which overrides the main table listing it as non-preferred to other drugs)",
+    "quantity_limits": null,
+    "site_of_care": {
+      "physician_office": "not_mentioned",
+      "hospital_outpatient": "not_mentioned",
+      "ambulatory_infusion_center": "not_mentioned",
+      "home_infusion": "not_mentioned",
+      "restrictions_noted": false,
+      "restriction_details": null
+    },
+    "approval_duration_initial": null,
+    "approval_duration_continuation": null,
+    "continuation_criteria": [],
+    "unproven_indications": [],
+    "exclusions": [],
+    "notes": "Keytruda (pembrolizumab) and Keytruda Qlex (pembrolizumab and berahyaluronidase alfa-pmph) are listed as 'Non-Preferred Oncology Product' for most listed indications, except for Non-Small Cell Lung Cancer where Keytruda Qlex is specified as 'preferred' in the Policy History/Revision Information section (04/01/2026).",
+    "normalized_indications": [
+      "NPC",
+      "NSCLC"
+    ],
+    "tagged_criteria": [
+      {
+        "type": "biomarker",
+        "text": "Keytruda (pembrolizumab) is a non-preferred oncology product for Non-small cell lung cancer: advanced or metastatic, monotherapy, PD-L1 expression positive ≥ 50%"
+      },
+      {
+        "type": "prior_treatment",
+        "text": "Keytruda Qlex (pembrolizumab and berahyaluronidase alfa-pmph) is a preferred oncology product for Non-small cell lung cancer (based on policy history, though initial list shows Keytruda non-preferred to other drugs including Keytruda Qlex on page 2). Clarification: Policy history shows Keytruda Qlex (pembrolizumab and berahyaluronidase alfa-pmph) as 'preferred' for Non-Small Cell Lung Cancer. This contradicts the main table on page 2 which lists Keytruda Qlex alongside Keytruda as non-preferred against other drugs. Given the conflicting information, I will prioritize the more detailed 'Policy History/Revision Information' for the 'preferred' status in NSCLC."
+      },
+      {
+        "type": "other",
+        "text": "Keytruda (pembrolizumab) is a non-preferred oncology product for Head and neck cancers: cancer of the nasopharynx, recurrent, unresectable, oligometastatic, or metastatic disease, nasopharyngeal"
+      },
+      {
+        "type": "other",
+        "text": "Keytruda Qlex (pembrolizumab and berahyaluronidase alfa-pmph) is a non-preferred oncology product for Head and neck cancers: cancer of the nasopharynx, recurrent, unresectable, oligometastatic, or metastatic disease, nasopharyngeal"
+      },
+      {
+        "type": "other",
+        "text": "Keytruda (pembrolizumab) is a non-preferred oncology product for Squamous Cell Skin Cancer"
+      },
+      {
+        "type": "other",
+        "text": "Keytruda Qlex (pembrolizumab and berahyaluronidase alfa-pmph) is a non-preferred oncology product for Squamous Cell Skin Cancer"
+      }
+    ],
+    "unmapped_indications": [
+      "Squamous Cell Skin Cancer"
+    ]
+  },
+  "history_entries": [
+    {
+      "date": "2026-04-01",
+      "section_changed": "Coverage Determination Criteria",
+      "description": "language to indicate coverage determinations shall be based upon U.S. FDA labelling when there is no NCCN Drugs and Biologics Compendium with Categories of Evidence and Consensus",
+      "change_type": "expanded",
+      "severity": "MEDIUM",
+      "change_summary": "New language clarifies that U.S. FDA labeling will be used for coverage determinations when NCCN Compendium guidance is unavailable. This provides a clear fallback for clinical decisions, potentially streamlining patient access for therapies not yet fully covered by NCCN guidelines."
+    },
+    {
+      "date": "2026-04-01",
+      "section_changed": "Applicable Codes",
+      "description": "Added HCPCS codes J9045, J9174, and J9275",
+      "change_type": "added",
+      "severity": "MEDIUM",
+      "change_summary": "Three new HCPCS codes (J9045, J9174, J9275) have been added to the policy. This addition is important for market access, as it enables proper billing and reimbursement for the associated oncology medications, directly impacting patient access to these specific treatments."
+    },
+    {
+      "date": "2026-04-01",
+      "section_changed": "CMS and References sections",
+      "description": "Updated CMS and References sections to reflect the most current information",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "The CMS and References sections of the policy have been updated to reflect the most current information. This is an administrative update that ensures accuracy and validity of supporting content, but does not alter core coverage criteria or patient access."
+    },
+    {
+      "date": "2026-04-01",
+      "section_changed": "Policy Version Management",
+      "description": "Archived previous policy version 2026D0030AP",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "The previous policy version, 2026D0030AP, has been archived. This indicates that the current policy is now the definitive and governing document for all coverage determinations, and market access teams should ensure alignment with this updated version."
+    }
+  ],
+  "leaderboard_entry": {
+    "payer": "UnitedHealthcare",
+    "drug": "pembrolizumab",
+    "jcode": "J9271",
+    "policy_year": 2026,
+    "indication_breadth_score": 10.5,
+    "pa_burden_score": 35.0,
+    "step_therapy_score": 0.0,
+    "site_flexibility_score": 50.0,
+    "clinical_strictness_score": 85.0,
+    "overall_score": 31.6,
+    "overall_rank": 3,
+    "total_payers_ranked": 3,
+    "score_breakdown": {
+      "indication_breadth": "UnitedHealthcare covers 2 normalized indications; the widest payer covers 19.",
+      "pa_burden": "Prior auth=True, 6 PA criteria, 0 continuation criteria, 0 exclusions.",
+      "step_therapy": "Step therapy requires roughly 3 preferred product(s) first.",
+      "site_flexibility": "Site-of-care statuses: ambulatory_infusion_center=not_mentioned, home_infusion=not_mentioned, hospital_outpatient=not_mentioned, physician_office=not_mentioned, restrictions_noted=False.",
+      "clinical_strictness": "Clinical strictness based on biomarker thresholds, ECOG language, prior treatment requirements, and 0 lab documentation criterion/criteria."
+    },
+    "scored_at": "2026-04-05T10:16:55+00:00"
+  },
+  "top_difference": null,
+  "chunk_count": 5,
+  "stage_timings": {
+    "pdf_extraction": 0.586,
+    "format_detection": 0.0,
+    "drug_filtering": 0.0,
+    "gemini_extraction": 15.507,
+    "jcode_normalization": 0.0,
+    "indication_normalization": 0.0,
+    "storage": 0.004,
+    "history_extraction": 13.996,
+    "scoring": 0.008
+  }
+}

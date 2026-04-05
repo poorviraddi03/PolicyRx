@@ -1,0 +1,3713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PolicyRx</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap');
+
+    :root {
+      --navy: #252b31;
+      --navy-mid: #6d7f99;
+      --navy-light: #a8c7e8;
+      --white: #ffffff;
+      --off-white: #f8f8f4;
+      --gray-50: #f3f5f7;
+      --gray-100: #e5e9ee;
+      --gray-200: #d3dbe3;
+      --gray-400: #9198a2;
+      --gray-600: #6f737a;
+      --gray-800: #414850;
+      --gray-900: #2b3036;
+      --blue: #a8c7e8;
+      --blue-light: #c4d9f0;
+      --blue-pale: #eef4fb;
+      --blue-bg: rgba(168, 199, 232, 0.18);
+      --teal: #7e94b1;
+      --teal-light: #a8c7e8;
+      --teal-pale: #eef4fb;
+      --teal-bg: rgba(168, 199, 232, 0.14);
+      --green: #15803d;
+      --green-light: #22c55e;
+      --green-pale: #dcfce7;
+      --green-bg: rgba(21, 128, 61, 0.08);
+      --amber: #b45309;
+      --amber-light: #f59e0b;
+      --amber-pale: #fef3c7;
+      --amber-bg: rgba(180, 83, 9, 0.06);
+      --red: #b91c1c;
+      --red-light: #ef4444;
+      --red-pale: #fee2e2;
+      --red-bg: rgba(185, 28, 28, 0.06);
+      --purple: #7c3aed;
+      --purple-pale: #ede9fe;
+      --font-head: 'Cormorant Garamond', serif;
+      --font-body: 'Source Sans 3', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+      --page-bg: var(--off-white);
+      --card-bg: var(--white);
+      --border: var(--gray-100);
+      --border-mid: var(--gray-200);
+      --text: var(--gray-900);
+      --text-muted: var(--gray-600);
+      --text-dim: var(--gray-400);
+      --radius-sm: 0;
+      --radius-md: 2px;
+      --radius-lg: 4px;
+      --radius-xl: 6px;
+      --shadow-sm: 0 1px 2px rgba(37,43,49,0.06), 0 1px 1px rgba(37,43,49,0.04);
+      --shadow-md: 0 12px 32px rgba(37,43,49,0.08);
+      --shadow-lg: 0 24px 60px rgba(37,43,49,0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        linear-gradient(180deg, rgba(168, 199, 232, 0.14) 0%, rgba(255,255,255,0) 22%),
+        linear-gradient(180deg, #ffffff 0%, #f8f8f4 100%);
+      color: var(--text);
+      font-family: var(--font-body);
+    }
+
+    body {
+      min-width: 1280px;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+
+    #desktop-guard {
+      display: none;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      background: linear-gradient(135deg, #5f718a, #7788a0);
+      color: var(--white);
+      text-align: center;
+    }
+
+    #desktop-guard .guard-card {
+      max-width: 520px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(20px);
+    }
+
+    #desktop-guard h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-head);
+      font-size: 32px;
+    }
+
+    #desktop-guard p {
+      margin: 0;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+    }
+
+    #app {
+      display: block;
+    }
+
+    @media (max-width: 1279px) {
+      body { min-width: 0; }
+      #app { display: none; }
+      #desktop-guard { display: flex; }
+    }
+
+    .utility-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      min-height: 54px;
+      padding: 0 40px;
+      background: #595c61;
+      color: rgba(255,255,255,0.86);
+      font-size: 15px;
+    }
+
+    .utility-left, .utility-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .utility-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: grid;
+      grid-template-columns: minmax(360px, 470px) minmax(0, 1fr) minmax(260px, 320px);
+      align-items: center;
+      gap: 34px;
+      min-height: 138px;
+      padding: 0 44px;
+      background: rgba(255,255,255,0.97);
+      border-bottom: 1px solid rgba(168, 199, 232, 0.45);
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(14px);
+      overflow: visible;
+    }
+
+    .brand-wrap, .status-wrap, .nav-tabs {
+      display: flex;
+      align-items: center;
+    }
+
+    .brand-wrap { gap: 18px; }
+    .brand-stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      font-family: var(--font-body);
+      font-size: 74px;
+      font-weight: 700;
+      letter-spacing: -0.06em;
+      line-height: 0.9;
+    }
+
+    .logo .policy { color: #050505; }
+    .logo .rx { color: var(--blue); font-weight: 700; }
+
+    .brand-meta {
+      color: var(--gray-600);
+      font-size: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .mono-badge, .status-badge, .live-badge, .sample-badge, .severity-badge, .change-badge, .source-pill, .tiny-pill, .criteria-type, .indication-code, .site-pill, .bool-pill, .metric-accent {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 0;
+      font-family: var(--font-mono);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .divider {
+      width: 1px;
+      height: 22px;
+      background: var(--gray-200);
+    }
+
+    .drug-selector {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+      width: auto;
+      max-width: 100%;
+      min-width: 0;
+      flex: 0 1 auto;
+      color: var(--gray-800);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      padding: 20px 22px;
+      border-radius: 0;
+      background: var(--blue-pale);
+      border: 1px solid rgba(168, 199, 232, 0.5);
+      overflow: hidden;
+    }
+
+    .drug-picker {
+      position: relative;
+      max-width: 100%;
+      z-index: 160;
+    }
+
+    .drug-selector:hover {
+      background: rgba(219, 234, 254, 0.86);
+      border-color: rgba(168, 199, 232, 0.72);
+    }
+
+    .drug-selector-label {
+      display: inline-block;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .drug-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 10px);
+      width: 340px;
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-bottom: 4px solid var(--blue);
+      box-shadow: var(--shadow-lg);
+      z-index: 140;
+      overflow: hidden;
+    }
+
+    .drug-menu-head {
+      padding: 14px 16px;
+      background: var(--gray-50);
+      border-bottom: 1px solid var(--gray-100);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gray-600);
+    }
+
+    .drug-option {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 16px;
+      border: none;
+      border-bottom: 1px solid var(--gray-100);
+      background: var(--white);
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .drug-option:last-child {
+      border-bottom: none;
+    }
+
+    .drug-option:hover {
+      background: rgba(168, 199, 232, 0.1);
+    }
+
+    .drug-option.active {
+      background: rgba(168, 199, 232, 0.14);
+    }
+
+    .drug-option.future {
+      color: var(--gray-600);
+    }
+
+    .drug-option-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .drug-option.future .drug-option-label {
+      color: var(--gray-700);
+    }
+
+    .drug-option-meta {
+      display: block;
+      font-size: 12px;
+      color: var(--gray-600);
+      line-height: 1.4;
+    }
+
+    .drug-option-flag {
+      padding: 7px 9px;
+      border: 1px solid var(--gray-100);
+      background: var(--gray-50);
+      color: var(--gray-600);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .drug-option.active .drug-option-flag {
+      background: var(--blue-pale);
+      color: var(--navy);
+      border-color: rgba(168, 199, 232, 0.42);
+    }
+
+    .nav-tabs {
+      justify-content: center;
+      gap: 34px;
+      height: 100%;
+    }
+
+    .nav-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--gray-800);
+      cursor: pointer;
+      font-size: 22px;
+      padding: 0 12px;
+    }
+
+    .nav-tab.active {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .nav-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--blue);
+      border-radius: 0;
+    }
+
+    .status-wrap {
+      justify-content: flex-end;
+      gap: 16px;
+      min-width: 0;
+      overflow: visible;
+    }
+
+    .status-badge {
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.14);
+      font-size: 14px;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .live-badge {
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.12);
+      color: rgba(255,255,255,0.94);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 14px;
+    }
+
+    .sample-badge {
+      padding: 9px 12px;
+      background: var(--amber-bg);
+      color: var(--amber);
+      border: 1px solid rgba(180, 83, 9, 0.16);
+      font-size: 12px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 1px;
+      background: var(--blue);
+      box-shadow: 0 0 0 rgba(168,199,232,0.45);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(168,199,232,0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(168,199,232,0); }
+      100% { box-shadow: 0 0 0 0 rgba(168,199,232,0); }
+    }
+
+    .sample-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 32px 0;
+      padding: 14px 18px;
+      border-radius: 0;
+      background: linear-gradient(90deg, rgba(180,83,9,0.08), rgba(245,158,11,0.08));
+      border: 1px solid rgba(180,83,9,0.12);
+      color: var(--amber);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sample-banner strong {
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .page-shell {
+      padding: 0 0 72px;
+      animation: fadeIn 120ms ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      position: relative;
+      margin: 0;
+      padding: 64px 48px 0;
+      min-height: 560px;
+      background:
+        linear-gradient(180deg, rgba(101, 119, 143, 0.66), rgba(101, 119, 143, 0.8)),
+        radial-gradient(circle at 70% 18%, rgba(255,255,255,0.3), transparent 28%),
+        radial-gradient(circle at 15% 84%, rgba(255,255,255,0.12), transparent 26%),
+        linear-gradient(135deg, #526274, #74859c 58%, #8a9bb2);
+      color: var(--white);
+      box-shadow: inset 0 -120px 160px rgba(37,43,49,0.18);
+    }
+
+    .hero h1, .page-title, .card-title, .chat-title, .leaderboard-title {
+      font-family: var(--font-head);
+      letter-spacing: -0.03em;
+    }
+
+    .hero h1 {
+      margin: 132px 0 10px;
+      max-width: 1040px;
+      font-size: 72px;
+      font-weight: 500;
+      line-height: 0.95;
+    }
+
+    .hero-sub {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      max-width: 760px;
+      color: rgba(255,255,255,0.88);
+      font-size: 22px;
+      line-height: 1.45;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      margin: 72px auto -72px;
+      background: var(--white);
+      color: var(--navy);
+      box-shadow: var(--shadow-lg);
+      border-bottom: 4px solid var(--blue);
+      max-width: 1080px;
+    }
+
+    .metric-card {
+      padding: 34px 24px 28px;
+      text-align: center;
+      border-right: 1px solid var(--gray-100);
+      background: transparent;
+    }
+
+    .metric-card:last-child { border-right: none; }
+
+    .metric-label {
+      color: var(--gray-600);
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .metric-value {
+      color: #050505;
+      font-family: var(--font-body);
+      font-size: 58px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.02;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .metric-value.leader {
+      display: grid;
+      gap: 10px;
+      align-content: center;
+      min-height: 132px;
+    }
+
+    .metric-leader-name {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      line-height: 0.95;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .metric-leader-score {
+      font-size: 54px;
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      line-height: 0.92;
+    }
+
+    .metric-accent {
+      margin-top: 10px;
+      justify-content: center;
+      padding: 0;
+      font-size: 11px;
+      border: none;
+      background: transparent;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .metric-accent.blue { color: var(--navy-mid); background: rgba(168, 199, 232, 0.18); }
+    .metric-accent.teal { color: var(--navy); background: rgba(125, 144, 170, 0.14); }
+    .metric-accent.amber { color: var(--navy); background: rgba(168, 199, 232, 0.12); }
+    .metric-accent.green { color: var(--navy-mid); background: rgba(109, 127, 153, 0.12); }
+
+    .summary-grid {
+      display: grid;
+      gap: 24px;
+      padding: 110px 32px 32px;
+    }
+
+    .summary-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+    }
+
+    .ingest-layout {
+      max-width: 980px;
+      margin: 0 32px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      border-bottom: 4px solid var(--blue);
+    }
+
+    .card-pad { padding: 28px; }
+
+    .card-header, .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 40px;
+      color: var(--navy);
+      font-weight: 500;
+    }
+
+    .card-kicker, .page-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--navy-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .access-rank {
+      display: grid;
+      gap: 12px;
+    }
+
+    .rank-row {
+      display: grid;
+      grid-template-columns: 36px 1fr 84px;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .rank-medal {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 0;
+      background: var(--gray-50);
+      font-size: 18px;
+    }
+
+    .rank-name { font-weight: 600; color: var(--navy); }
+    .rank-score { text-align: right; font-family: var(--font-head); font-weight: 700; }
+    .progress {
+      width: 100%;
+      height: 8px;
+      border-radius: 0;
+      background: var(--gray-100);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress > span, .score-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: growBar 600ms ease forwards;
+    }
+
+    @keyframes growBar {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .tone-green { background: linear-gradient(90deg, #90a5be, #6d7f99); }
+    .tone-amber { background: linear-gradient(90deg, #b5c9df, #8fa9c5); }
+    .tone-red { background: linear-gradient(90deg, #cbd4de, #909ca8); }
+    .tone-blue { background: linear-gradient(90deg, var(--blue-light), var(--blue)); }
+    .tone-teal { background: linear-gradient(90deg, #d7e2ee, #a8c7e8); }
+    .tone-purple { background: linear-gradient(90deg, #d6dfeb, #8ea2be); }
+
+    .difference-list, .history-mini-list, .cli-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .difference-item {
+      padding: 16px 18px;
+      border-radius: 0;
+      background: var(--blue-pale);
+      border-left: 4px solid var(--blue);
+      border-top: 1px solid rgba(168, 199, 232, 0.32);
+      border-right: 1px solid rgba(168, 199, 232, 0.32);
+      border-bottom: 1px solid rgba(168, 199, 232, 0.32);
+      line-height: 1.55;
+      color: var(--gray-800);
+    }
+
+    .history-mini {
+      padding: 14px 16px;
+      border-radius: 0;
+      background: var(--gray-50);
+      border-left: 4px solid var(--navy-light);
+    }
+
+    .history-mini strong {
+      color: var(--navy);
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 0 32px 32px;
+    }
+
+    .quick-action {
+      border: 1px solid var(--gray-100);
+      cursor: pointer;
+      padding: 14px 18px;
+      border-radius: 0;
+      color: var(--navy);
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+      font-weight: 600;
+      border-bottom: 3px solid var(--blue);
+    }
+
+    .quick-action.blue,
+    .quick-action.teal,
+    .quick-action.navy,
+    .quick-action.amber { background: var(--white); }
+
+    .page-head {
+      margin: 52px 32px 24px;
+      padding: 0 0 0 24px;
+      border-left: 4px solid var(--blue);
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 64px;
+      color: var(--navy);
+      line-height: 0.95;
+      font-weight: 500;
+    }
+
+    .page-subtitle {
+      margin-top: 8px;
+      color: var(--gray-600);
+      font-size: 23px;
+      line-height: 1.45;
+      max-width: 860px;
+    }
+
+    .pill-bar, .summary-strip, .filter-strip {
+      margin: 0 32px 24px;
+      padding: 12px;
+      border-radius: 0;
+      border: 1px solid var(--gray-100);
+      border-bottom: 3px solid var(--blue);
+      background: rgba(255,255,255,0.9);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pill-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-toggle {
+      border: 1px solid var(--gray-200);
+      background: var(--white);
+      color: var(--gray-600);
+      cursor: pointer;
+      border-radius: 0;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .pill-toggle.active {
+      background: var(--navy-mid);
+      border-color: var(--navy-mid);
+      color: var(--white);
+    }
+
+    .comparison-card, .leaderboard-card {
+      margin: 0 32px 24px;
+      overflow: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .compare-table th, .compare-table td {
+      padding: 16px 14px;
+      border-bottom: 1px solid var(--gray-100);
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    .compare-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: var(--navy-mid);
+      color: var(--white);
+    }
+
+    .compare-table th:first-child, .compare-table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: linear-gradient(90deg, rgba(255,255,255,1) 88%, rgba(255,255,255,0.88));
+      min-width: 180px;
+      box-shadow: 12px 0 24px rgba(255,255,255,0.75);
+    }
+
+    .compare-table thead th:first-child {
+      background: var(--navy-mid);
+      box-shadow: none;
+    }
+
+    .compare-table tbody tr:nth-child(even) td {
+      background-color: rgba(241,245,249,0.6);
+    }
+
+    .field-name {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .payer-head {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .payer-date {
+      display: block;
+      margin-top: 6px;
+      color: rgba(255,255,255,0.72);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .diff-cell {
+      position: relative;
+      background: linear-gradient(0deg, rgba(168,199,232,0.16), rgba(168,199,232,0.16));
+      border-left: 3px solid var(--blue);
+    }
+
+    .diff-cell::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 0;
+      background: var(--blue);
+      margin-right: 8px;
+      box-shadow: 0 0 10px rgba(168,199,232,0.55);
+      vertical-align: middle;
+    }
+
+    .diff-cell[data-tooltip]:hover::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      left: 16px;
+      top: calc(100% + 10px);
+      padding: 8px 10px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 0;
+      font-size: 12px;
+      font-family: var(--font-body);
+      white-space: nowrap;
+      box-shadow: var(--shadow-md);
+      z-index: 10;
+    }
+
+    .bool-pill {
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .bool-pill.true { color: var(--navy); background: var(--blue-pale); }
+    .bool-pill.false { color: #7b4150; background: #f9edf0; }
+    .bool-pill.null { color: var(--gray-400); background: var(--gray-50); }
+
+    .mono-cell {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gray-600);
+      line-height: 1.6;
+    }
+
+    details.panel {
+      margin: 0 32px 20px;
+      border: 1px solid var(--gray-100);
+      border-radius: 0;
+      background: var(--white);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      border-bottom: 3px solid var(--blue);
+    }
+
+    details.panel > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    details.panel > summary::-webkit-details-marker { display: none; }
+    .panel.teal > summary,
+    .panel.blue > summary,
+    .panel.navy > summary,
+    .panel.amber > summary { background: linear-gradient(90deg, #647890, #7e91aa); }
+
+    .panel-body { padding: 20px; }
+
+    .stacked-list {
+      display: grid;
+      gap: 10px;
+      min-width: 220px;
+    }
+
+    .stacked-item {
+      padding: 10px 12px;
+      background: var(--gray-50);
+      border-left: 3px solid rgba(168, 199, 232, 0.72);
+      color: var(--gray-700);
+      line-height: 1.5;
+      font-size: 13px;
+    }
+
+    .stacked-item.empty {
+      border-left-color: var(--gray-100);
+      color: var(--gray-500, var(--gray-400));
+      font-family: var(--font-mono);
+    }
+
+    .site-grid {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .site-grid th, .site-grid td {
+      padding: 14px;
+      border-bottom: 1px solid var(--gray-100);
+      text-align: left;
+    }
+
+    .site-grid th:first-child, .site-grid td:first-child {
+      font-family: var(--font-mono);
+      color: var(--gray-600);
+      width: 180px;
+    }
+
+    .site-pill {
+      padding: 8px 10px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      min-width: 92px;
+      justify-content: center;
+      font-weight: 500;
+    }
+
+    .site-pill.covered { background: rgba(168, 199, 232, 0.18); color: var(--navy-mid); }
+    .site-pill.preferred { background: var(--blue-pale); color: var(--navy); }
+    .site-pill.not_covered { background: rgba(185, 28, 28, 0.08); color: var(--red); }
+    .site-pill.not_mentioned { background: var(--gray-50); color: var(--gray-600); }
+
+    .site-context {
+      display: grid;
+      gap: 18px;
+    }
+
+    .site-note {
+      padding: 14px 16px;
+      border: 1px solid var(--gray-100);
+      border-left: 3px solid var(--blue);
+      background: rgba(168, 199, 232, 0.12);
+      color: var(--gray-700);
+      line-height: 1.6;
+    }
+
+    .site-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .site-detail-card {
+      padding: 16px;
+      border: 1px solid var(--gray-100);
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .site-detail-card.active {
+      border-left: 3px solid var(--blue);
+      background: rgba(168, 199, 232, 0.06);
+    }
+
+    .site-detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .site-detail-name {
+      font-weight: 600;
+      color: var(--gray-900);
+    }
+
+    .site-flag {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--gray-50);
+      color: var(--gray-600);
+    }
+
+    .site-flag.active {
+      background: var(--blue-pale);
+      color: var(--navy);
+    }
+
+    .site-detail-text {
+      margin: 0;
+      color: var(--gray-700);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .indication-columns, .criteria-columns, .history-badges {
+      display: grid;
+      gap: 16px;
+    }
+
+    .indication-columns, .criteria-columns {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .indication-card, .criteria-card, .feed-card, .method-card, .form-card, .summary-card, .empty-card {
+      border: 1px solid var(--gray-100);
+      border-radius: 0;
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .indication-card, .criteria-card, .method-card, .summary-card, .empty-card {
+      padding: 16px;
+    }
+
+    .count-badge {
+      padding: 6px 9px;
+      border-radius: 0;
+      background: var(--blue-pale);
+      color: var(--blue);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .indication-pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      margin: 0 8px 8px 0;
+      padding: 10px 12px;
+      border-radius: 0;
+      font-size: 13px;
+      max-width: 100%;
+      line-height: 1.45;
+    }
+
+    .indication-pill.solid { background: rgba(168, 199, 232, 0.16); color: var(--navy-mid); }
+    .indication-pill.heme { background: rgba(109, 127, 153, 0.12); color: var(--navy); }
+    .indication-pill.other { background: var(--blue-pale); color: var(--navy); }
+
+    .indication-code {
+      padding: 5px 8px;
+      font-size: 10px;
+      color: var(--gray-500, var(--gray-400));
+      background: rgba(255,255,255,0.62);
+    }
+
+    .expand-link, .link-button {
+      border: none;
+      background: transparent;
+      color: var(--blue);
+      cursor: pointer;
+      font-weight: 600;
+      padding: 0;
+    }
+
+    .criteria-item {
+      padding: 12px;
+      border-radius: 0;
+      background: var(--gray-50);
+      margin-bottom: 10px;
+      line-height: 1.55;
+      color: var(--gray-800);
+    }
+
+    .criteria-type {
+      margin-bottom: 8px;
+      padding: 6px 8px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .criteria-type.biomarker { background: var(--blue-pale); color: var(--navy-mid); }
+    .criteria-type.performance_status { background: rgba(168, 199, 232, 0.16); color: var(--navy); }
+    .criteria-type.mutation_testing { background: rgba(109, 127, 153, 0.12); color: var(--navy); }
+    .criteria-type.prescriber { background: var(--gray-100); color: var(--gray-600); }
+    .criteria-type.lab_requirement { background: rgba(168, 199, 232, 0.12); color: var(--navy-mid); }
+    .criteria-type.prior_treatment { background: rgba(109, 127, 153, 0.12); color: var(--navy); }
+    .criteria-type.diagnosis { background: rgba(10,22,40,0.08); color: var(--navy); }
+    .criteria-type.other { background: var(--gray-100); color: var(--gray-600); }
+
+    .callout {
+      margin: 0 32px 28px;
+      padding: 18px;
+      border-left: 4px solid var(--blue);
+      border-radius: 0;
+      background: var(--blue-pale);
+      color: var(--gray-900);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--navy-mid);
+      font-family: var(--font-head);
+      font-size: 28px;
+    }
+
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tiny-pill {
+      padding: 10px 12px;
+      background: var(--gray-50);
+      color: var(--navy);
+      font-size: 12px;
+      border: 1px solid var(--gray-100);
+    }
+
+    .filter-strip {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .filter-strip select {
+      min-width: 170px;
+      border: 1px solid var(--gray-200);
+      border-radius: 0;
+      padding: 10px 12px;
+      background: var(--white);
+      color: var(--gray-700, var(--gray-600));
+    }
+
+    .history-group {
+      margin: 0 32px 24px;
+    }
+
+    .history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      border-radius: 0;
+      background: var(--white);
+      color: var(--navy);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-100);
+      border-left: 4px solid var(--blue);
+    }
+
+    .history-header h3 {
+      margin: 0;
+      font-family: var(--font-head);
+      font-size: 20px;
+    }
+
+    .history-feed {
+      position: relative;
+      display: grid;
+      gap: 18px;
+      padding: 20px 0 4px;
+      margin-left: 6px;
+    }
+
+    .history-feed::before {
+      content: "";
+      position: absolute;
+      left: 24px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, rgba(168, 199, 232, 0.72), rgba(168, 199, 232, 0.18));
+    }
+
+    .feed-card {
+      position: relative;
+      margin: 0 0 0 60px;
+      padding: 18px 20px 18px;
+      border-left: 4px solid transparent;
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feed-card::before {
+      content: "";
+      position: absolute;
+      left: -48px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      background: var(--blue);
+      border: 3px solid var(--white);
+      box-shadow: 0 0 0 1px rgba(168, 199, 232, 0.45);
+    }
+
+    .feed-card::after {
+      content: "";
+      position: absolute;
+      left: -36px;
+      top: 27px;
+      width: 36px;
+      height: 1px;
+      background: rgba(168, 199, 232, 0.72);
+    }
+
+    .feed-card.restricted { border-left-color: #7b8ea7; }
+    .feed-card.expanded { border-left-color: var(--blue); }
+    .feed-card.added { border-left-color: #8ea2be; }
+    .feed-card.admin { border-left-color: var(--navy-mid); }
+
+    .feed-card.restricted::before { background: #7b8ea7; }
+    .feed-card.expanded::before { background: var(--blue); }
+    .feed-card.added::before { background: #8ea2be; }
+    .feed-card.admin::before { background: var(--navy-mid); }
+
+    .feed-top, .feed-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .feed-top {
+      margin-bottom: 12px;
+    }
+
+    .mono-badge {
+      padding: 8px 10px;
+      background: var(--navy-mid);
+      color: var(--white);
+      font-size: 11px;
+    }
+
+    .severity-badge, .change-badge {
+      padding: 8px 10px;
+      font-size: 11px;
+      border: 1px solid transparent;
+    }
+
+    .severity-badge.HIGH { background: rgba(109, 127, 153, 0.14); color: var(--navy); }
+    .severity-badge.MEDIUM { background: rgba(168, 199, 232, 0.18); color: var(--navy-mid); }
+    .severity-badge.LOW { background: var(--gray-50); color: var(--gray-600); }
+    .change-badge.restricted { background: rgba(109, 127, 153, 0.12); color: var(--navy); }
+    .change-badge.expanded { background: var(--blue-pale); color: var(--navy-mid); }
+    .change-badge.added { background: rgba(168, 199, 232, 0.14); color: var(--navy); }
+    .change-badge.admin { background: var(--gray-50); color: var(--gray-600); }
+
+    .feed-summary {
+      line-height: 1.65;
+      color: var(--gray-900);
+      margin-bottom: 10px;
+    }
+
+    .history-feed > .empty-card {
+      margin-left: 60px;
+      position: relative;
+    }
+
+    .history-feed > .empty-card::before {
+      content: "";
+      position: absolute;
+      left: -48px;
+      top: 22px;
+      width: 12px;
+      height: 12px;
+      background: var(--gray-100);
+      border: 3px solid var(--white);
+      box-shadow: 0 0 0 1px rgba(203, 213, 225, 0.6);
+    }
+
+    .original-text summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--gray-600);
+    }
+
+    .original-text pre {
+      margin: 10px 0 0;
+      white-space: pre-wrap;
+      font-family: var(--font-body);
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--gray-700, var(--gray-600));
+      background: var(--gray-50);
+      padding: 12px;
+      border-radius: 0;
+    }
+
+    .method-card {
+      margin: 0 32px 20px;
+      background: linear-gradient(90deg, rgba(168,199,232,0.18), rgba(255,255,255,0.96));
+      border-left: 4px solid var(--blue);
+    }
+
+    .method-card details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--navy-mid);
+      font-family: var(--font-head);
+      font-size: 32px;
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px 16px;
+      margin-top: 16px;
+      align-items: center;
+    }
+
+    .leaderboard-card table { min-width: 100%; }
+
+    .leaderboard-card thead th {
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+    }
+
+    .leaderboard-card tbody td {
+      padding: 18px 14px;
+      border-bottom: 1px solid var(--gray-100);
+      font-size: 14px;
+    }
+
+    .leaderboard-row {
+      cursor: pointer;
+      transition: background 150ms ease;
+    }
+
+    .leaderboard-row:hover {
+      background: var(--gray-50);
+    }
+
+    .overall-value {
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .score-bar {
+      width: 120px;
+      height: 8px;
+      background: var(--gray-100);
+      border-radius: 0;
+      overflow: hidden;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+
+    .score-wrap {
+      display: flex;
+      align-items: center;
+    }
+
+    .leader-detail {
+      display: none;
+      background: var(--gray-50);
+    }
+
+    .leader-detail.open {
+      display: table-row;
+    }
+
+    .detail-grid {
+      display: grid;
+      gap: 14px;
+      padding: 20px;
+    }
+
+    .detail-item {
+      display: grid;
+      grid-template-columns: 180px 80px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .export-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin: 0 32px 0;
+      padding-bottom: 24px;
+    }
+
+    .ghost-button, .primary-button, .secondary-button {
+      border: 1px solid var(--gray-200);
+      background: var(--white);
+      color: var(--gray-600);
+      border-radius: 0;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      border-bottom: 3px solid var(--blue);
+    }
+
+    .primary-button {
+      background: var(--navy-mid);
+      border-color: var(--navy-mid);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 15px;
+      min-height: 48px;
+    }
+
+    .primary-button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .secondary-button {
+      background: var(--gray-50);
+      color: var(--navy);
+    }
+
+    .ghost-button.copied {
+      border-color: rgba(168, 199, 232, 0.35);
+      color: var(--navy);
+      background: var(--blue-pale);
+    }
+
+    .form-card, .summary-card, .empty-card {
+      padding: 22px;
+    }
+
+    .form-row {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gray-600);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .custom-select, .year-display {
+      width: 100%;
+      border: 1px solid var(--gray-200);
+      border-radius: 0;
+      padding: 12px 14px;
+      background: var(--white);
+      color: var(--navy);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    .custom-select:focus, .chat-input:focus, .query-input:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(10,22,40,0.12);
+    }
+
+    .dropzone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 220px;
+      position: relative;
+      border: 2px dashed var(--blue);
+      border-radius: 0;
+      padding: 40px 24px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(168,199,232,0.18), rgba(255,255,255,0.96));
+      color: var(--gray-600);
+      transition: 150ms ease;
+      cursor: pointer;
+    }
+
+    .dropzone.dragover {
+      background: rgba(168,199,232,0.34);
+      border-style: solid;
+    }
+
+    .dropzone input { display: none; }
+
+    .dropzone .file-meta {
+      margin-top: 12px;
+      color: var(--navy-mid);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .ingest-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .pipeline-log {
+      margin-top: 18px;
+      min-height: 320px;
+      background: linear-gradient(180deg, #435161, #58687b);
+      color: #f3f5f7;
+      border-radius: 0;
+      padding: 18px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.8;
+      box-shadow: var(--shadow-md);
+    }
+
+    .log-line.running { color: #fbbf24; }
+    .log-line.done { color: #c4d9f0; }
+    .log-line.error { color: #fda4af; }
+    .log-line.skipped { color: #cbd5e1; }
+    .timing { color: var(--gray-400); }
+
+    .summary-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .summary-cell {
+      padding: 12px;
+      border-radius: 0;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+    }
+
+    .summary-cell-label {
+      color: var(--gray-400);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .summary-cell-value {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .empty-card {
+      color: var(--gray-600);
+      text-align: center;
+      line-height: 1.7;
+      margin: 0 32px;
+    }
+
+    #toast-root {
+      position: fixed;
+      right: 28px;
+      bottom: 96px;
+      z-index: 9998;
+      display: grid;
+      gap: 10px;
+      width: 320px;
+    }
+
+    .toast {
+      padding: 14px 16px;
+      border-radius: 0;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid transparent;
+      background: var(--white);
+      transform: translateY(20px);
+      opacity: 0;
+      animation: toastIn 160ms ease forwards;
+    }
+
+    .toast.green { border-color: rgba(168,199,232,0.3); background: linear-gradient(180deg, #ffffff, #f2f7fc); }
+    .toast.amber { border-color: rgba(168,199,232,0.22); background: linear-gradient(180deg, #ffffff, #f6f8fb); }
+    .toast.red { border-color: rgba(185,28,28,0.18); background: linear-gradient(180deg, #ffffff, #fff6f6); }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chat-fab {
+      position: fixed;
+      right: 28px;
+      bottom: 28px;
+      width: 58px;
+      height: 58px;
+      border: none;
+      border-radius: 50%;
+      background: linear-gradient(180deg, var(--navy), var(--navy-mid));
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      z-index: 9999;
+      transition: transform 150ms ease, background 150ms ease;
+      font-size: 21px;
+    }
+
+    .chat-fab:hover { transform: scale(1.08); background: linear-gradient(180deg, #243b5f, #5f7390); }
+
+    .chat-tooltip {
+      position: fixed;
+      right: 28px;
+      bottom: 92px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 13px;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms ease;
+      z-index: 9999;
+    }
+
+    .chat-fab:hover + .chat-tooltip { opacity: 1; }
+
+    .chat-badge {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #14b8a6;
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--white);
+    }
+
+    .chat-panel {
+      position: fixed;
+      right: 28px;
+      bottom: 96px;
+      width: 380px;
+      height: 520px;
+      border-radius: 16px 16px 4px 16px;
+      background: var(--white);
+      box-shadow: var(--shadow-lg), 0 0 0 1px var(--gray-100);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 9999;
+      transform-origin: bottom right;
+      animation: chatOpen 200ms ease-out;
+    }
+
+    @keyframes chatOpen {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .chat-head {
+      padding: 16px 20px 13px;
+      background: var(--navy-mid);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chat-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chat-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .chat-powered {
+      color: rgba(255,255,255,0.5);
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
+    .chat-close {
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+      color: var(--white);
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .chat-accent {
+      height: 3px;
+      background: #14b8a6;
+    }
+
+    .chat-thread {
+      flex: 1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #ffffff, #f8f8f4);
+    }
+
+    .message {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 85%;
+    }
+
+    .message.user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .message.assistant {
+      align-self: flex-start;
+    }
+
+    .bubble {
+      padding: 10px 14px;
+      font-size: 14px;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    .message.user .bubble {
+      background: var(--navy-mid);
+      color: var(--white);
+      border-radius: 16px 16px 4px 16px;
+    }
+
+    .message.assistant .bubble {
+      background: var(--gray-50);
+      color: var(--gray-900);
+      border-radius: 16px 16px 16px 4px;
+    }
+
+    .message.assistant.error .bubble {
+      background: var(--red-pale);
+      color: var(--red);
+    }
+
+    .message-time {
+      opacity: 0;
+      transition: opacity 120ms ease;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--gray-400);
+    }
+
+    .message:hover .message-time { opacity: 1; }
+
+    .source-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .source-pill {
+      padding: 7px 9px;
+      background: var(--blue-pale);
+      color: var(--navy);
+      font-size: 11px;
+      border: 1px solid rgba(168, 199, 232, 0.35);
+    }
+
+    .chat-welcome {
+      padding: 14px;
+      border-radius: 16px 16px 16px 4px;
+      background: var(--gray-50);
+      color: var(--gray-900);
+      line-height: 1.65;
+      border-left: 3px solid #14b8a6;
+    }
+
+    .chat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chat-chip {
+      border: 1px solid rgba(168, 199, 232, 0.42);
+      background: var(--blue-pale);
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .typing {
+      display: inline-flex;
+      gap: 6px;
+      align-items: center;
+      padding: 4px 0;
+    }
+
+    .typing span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gray-400);
+      animation: bounce 1.2s infinite;
+    }
+
+    .typing span:nth-child(2) { animation-delay: 0.15s; }
+    .typing span:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-6px); }
+    }
+
+    .chat-input-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+      padding: 12px 16px 16px;
+      border-top: 1px solid var(--gray-100);
+      background: var(--white);
+    }
+
+    .chat-input {
+      flex: 1;
+      min-height: 40px;
+      max-height: 120px;
+      resize: none;
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .chat-send {
+      width: 40px;
+      height: 40px;
+      border: none;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .chat-send:disabled {
+      background: var(--gray-200);
+      color: var(--gray-400);
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <div id="desktop-guard">
+    <div class="guard-card">
+      <h1>PolicyRx Is Designed For Desktop</h1>
+      <p>The comparison matrix, leaderboard, and policy history workflow rely on a widescreen layout. Open this app on a desktop or laptop display at 1280px width or larger.</p>
+    </div>
+  </div>
+
+  <div id="app">
+    <div id="nav-root"></div>
+    <main id="page-root"></main>
+    <div id="toast-root"></div>
+    <div id="chat-root"></div>
+  </div>
+
+  <script>
+    const QUICK_CHAT_PROMPTS = [
+      "Which policy provider is most restrictive?",
+      "What PD-L1 score does UHC require?",
+      "Does Cigna require step therapy?",
+      "Who covers the most indications?"
+    ];
+
+    const SAMPLE_COMPARE = [
+      {
+        rule_id: 1,
+        payer_id: 1,
+        payer_slug: "aetna",
+        payer_name: "Aetna",
+        drug_id: 1,
+        canonical_name: "pembrolizumab",
+        brand_name: "Keytruda",
+        hcpcs_code: "J9271",
+        policy_year: 2026,
+        policy_number: "CPB 0890",
+        effective_date: "2026-03-12",
+        pdf_filename: "aetna_keytruda.pdf",
+        prior_auth_required: true,
+        step_therapy_required: false,
+        step_therapy_details: null,
+        quantity_limits: null,
+        site_of_care: {
+          physician_office: "preferred",
+          hospital_outpatient: "covered",
+          ambulatory_infusion_center: "covered",
+          home_infusion: "not_mentioned",
+          restrictions_noted: true,
+          restriction_details: "Aetna applies a site-of-care utilization management policy for pembrolizumab infusions."
+        },
+        approval_duration_initial: "12 months",
+        approval_duration_continuation: "12 months",
+        covered_indications: [
+          "NSCLC first-line monotherapy - PD-L1 TPS >= 1%, no EGFR/ALK mutations",
+          "NSCLC first-line with pemetrexed/platinum chemotherapy",
+          "Melanoma unresectable or metastatic monotherapy",
+          "Adjuvant melanoma following complete resection",
+          "Head and neck squamous cell carcinoma first-line with platinum/FU",
+          "Classical Hodgkin lymphoma after prior therapy",
+          "Urothelial carcinoma locally advanced or metastatic",
+          "MSI-H or dMMR colorectal cancer",
+          "Cervical cancer recurrent/metastatic with chemotherapy +/- bevacizumab",
+          "Hepatocellular carcinoma subsequent therapy"
+        ],
+        prior_auth_criteria: [
+          "Diagnosis is pathology confirmed.",
+          "Tumor expresses PD-L1 TPS >= 1% for NSCLC first-line monotherapy.",
+          "No EGFR or ALK genomic tumor aberrations.",
+          "Prescribed by or in consultation with an oncologist."
+        ],
+        continuation_criteria: [
+          "No unacceptable toxicity.",
+          "No disease progression."
+        ],
+        unproven_indications: [
+          "All other indications are experimental, investigational, or unproven."
+        ],
+        exclusions: [
+          "Pediatric members with TMB-H central nervous system cancers.",
+          "Members who progressed on PD-1 or PD-L1 inhibitor therapy except specified melanoma sequencing."
+        ],
+        normalized_indications: ["NSCLC_1L", "NSCLC", "MEL_UNRESECTABLE", "MEL_ADJ", "HNSCC", "CHL", "UC", "CRC", "CERV", "HCC"],
+        tagged_criteria: [
+          { type: "diagnosis", text: "Diagnosis is pathology confirmed." },
+          { type: "biomarker", text: "Tumor expresses PD-L1 TPS >= 1% for NSCLC first-line monotherapy." },
+          { type: "mutation_testing", text: "No EGFR or ALK genomic tumor aberrations." },
+          { type: "prescriber", text: "Prescribed by or in consultation with an oncologist." }
+        ],
+        notes: "Aetna is permissive on the headline NSCLC biomarker threshold relative to UHC."
+      },
+      {
+        rule_id: 2,
+        payer_id: 2,
+        payer_slug: "uhc",
+        payer_name: "UnitedHealthcare",
+        drug_id: 1,
+        canonical_name: "pembrolizumab",
+        brand_name: "Keytruda",
+        hcpcs_code: "J9271",
+        policy_year: 2026,
+        policy_number: "2026D0030AQ",
+        effective_date: "2026-04-01",
+        pdf_filename: "united_keytruda.pdf",
+        prior_auth_required: true,
+        step_therapy_required: true,
+        step_therapy_details: "Nasopharyngeal carcinoma requires inadequate efficacy, contraindication, or significant intolerance to Loqtorzi first.",
+        quantity_limits: null,
+        site_of_care: {
+          physician_office: "covered",
+          hospital_outpatient: "covered",
+          ambulatory_infusion_center: "covered",
+          home_infusion: "not_mentioned",
+          restrictions_noted: false,
+          restriction_details: null
+        },
+        approval_duration_initial: "6 months",
+        approval_duration_continuation: "6 months",
+        covered_indications: [
+          "NSCLC advanced or metastatic monotherapy - PD-L1 expression positive >= 50%",
+          "Head and neck cancers: nasopharyngeal carcinoma after Loqtorzi",
+          "Squamous cell skin cancer",
+          "Hepatocellular carcinoma systemic combination therapy",
+          "Urothelial carcinoma with preferred product sequencing",
+          "MSI-H or dMMR solid tumors",
+          "Cervical cancer recurrent/metastatic",
+          "Melanoma unresectable or metastatic",
+          "Classical Hodgkin lymphoma"
+        ],
+        prior_auth_criteria: [
+          "History of intolerance or contraindication to a UnitedHealthcare preferred oncology product.",
+          "Physician attests the same intolerance or adverse event would not be expected with the requested product.",
+          "For NSCLC monotherapy, PD-L1 expression positive >= 50%.",
+          "For nasopharyngeal carcinoma, Loqtorzi is preferred before Keytruda."
+        ],
+        continuation_criteria: [
+          "Clinical benefit is documented.",
+          "No unacceptable toxicity.",
+          "No disease progression."
+        ],
+        unproven_indications: [],
+        exclusions: [
+          "Non-preferred product use without failure of UnitedHealthcare preferred oncology products."
+        ],
+        normalized_indications: ["NSCLC_1L", "HNSCC", "HCC", "UC", "MSI_H", "CERV", "MEL", "CHL", "CSCC"],
+        tagged_criteria: [
+          { type: "prior_treatment", text: "History of intolerance or contraindication to a UnitedHealthcare preferred oncology product." },
+          { type: "prescriber", text: "Physician attests the same intolerance or adverse event would not be expected with the requested product." },
+          { type: "biomarker", text: "For NSCLC monotherapy, PD-L1 expression positive >= 50%." },
+          { type: "prior_treatment", text: "For nasopharyngeal carcinoma, Loqtorzi is preferred before Keytruda." }
+        ],
+        notes: "UHC is the most clinically restrictive on NSCLC monotherapy because of the PD-L1 >= 50% threshold."
+      },
+      {
+        rule_id: 3,
+        payer_id: 4,
+        payer_slug: "bcbs",
+        payer_name: "BCBS/Anthem",
+        drug_id: 1,
+        canonical_name: "pembrolizumab",
+        brand_name: "Keytruda",
+        hcpcs_code: "J9271",
+        policy_year: 2026,
+        policy_number: "CC-0124",
+        effective_date: "2026-03-26",
+        pdf_filename: "bcbs_keytruda.pdf",
+        prior_auth_required: true,
+        step_therapy_required: false,
+        step_therapy_details: null,
+        quantity_limits: "35-dose annual cap for Keytruda Qlex noted in 2026 updates.",
+        site_of_care: {
+          physician_office: "covered",
+          hospital_outpatient: "covered",
+          ambulatory_infusion_center: "covered",
+          home_infusion: "not_mentioned",
+          restrictions_noted: false,
+          restriction_details: null
+        },
+        approval_duration_initial: "12 months",
+        approval_duration_continuation: "12 months",
+        covered_indications: [
+          "Melanoma unresectable or metastatic",
+          "Adjuvant melanoma stage IIB/IIC/high-risk III",
+          "NSCLC first-line monotherapy - PD-L1 TPS >= 1%",
+          "NSCLC first-line with chemotherapy",
+          "HNSCC recurrent or metastatic",
+          "Urothelial carcinoma locally advanced/metastatic",
+          "MSI-H or dMMR solid tumors",
+          "Endometrial carcinoma",
+          "Gastric or gastroesophageal junction cancer",
+          "Esophageal cancer",
+          "Cervical cancer",
+          "Hepatocellular carcinoma",
+          "Biliary tract cancer",
+          "Merkel cell carcinoma"
+        ],
+        prior_auth_criteria: [
+          "Individual has a current ECOG performance status of 0-2.",
+          "Individual has a tumor with PD-L1 gene expression TPS >= 1% for relevant NSCLC criteria.",
+          "Individual has not received treatment with another anti-PD-1 or anti-PD-L1 agent where excluded by NCCN logic."
+        ],
+        continuation_criteria: [
+          "Disease control is documented.",
+          "No unacceptable toxicity."
+        ],
+        unproven_indications: [],
+        exclusions: [
+          "Not receiving systemic immunosuppressant therapy for autoimmune disease in restricted scenarios."
+        ],
+        normalized_indications: ["MEL", "MEL_ADJ", "NSCLC_1L", "NSCLC", "HNSCC", "UC", "MSI_H", "ENDOM", "GC", "GEJ", "ESOPH", "CERV", "HCC", "BTC", "MCC"],
+        tagged_criteria: [
+          { type: "performance_status", text: "Individual has a current ECOG performance status of 0-2." },
+          { type: "biomarker", text: "Individual has a tumor with PD-L1 gene expression TPS >= 1% for relevant NSCLC criteria." },
+          { type: "prior_treatment", text: "Individual has not received treatment with another anti-PD-1 or anti-PD-L1 agent where excluded by NCCN logic." }
+        ],
+        notes: "BCBS/Anthem has the broadest sample indication set and the highest access score."
+      },
+      {
+        rule_id: 4,
+        payer_id: 3,
+        payer_slug: "cigna",
+        payer_name: "Cigna",
+        drug_id: 1,
+        canonical_name: "pembrolizumab",
+        brand_name: "Keytruda",
+        hcpcs_code: "J9271",
+        policy_year: 2026,
+        policy_number: "1403",
+        effective_date: "2026-04-01",
+        pdf_filename: "cigna_keytruda.pdf",
+        prior_auth_required: true,
+        step_therapy_required: true,
+        step_therapy_details: "For nasopharyngeal carcinoma, Loqtorzi is preferred. Documentation is required for preferred product step exceptions.",
+        quantity_limits: null,
+        site_of_care: {
+          physician_office: "covered",
+          hospital_outpatient: "not_covered",
+          ambulatory_infusion_center: "covered",
+          home_infusion: "not_mentioned",
+          restrictions_noted: true,
+          restriction_details: "Hospital outpatient administration is excluded in the sample configuration."
+        },
+        approval_duration_initial: "6 months",
+        approval_duration_continuation: "6 months",
+        covered_indications: [
+          "Nasopharyngeal carcinoma after Loqtorzi or continuation on Keytruda",
+          "Mismatch repair deficient or MSI-H solid tumors monotherapy",
+          "Head and neck squamous cell carcinoma other than nasopharyngeal carcinoma",
+          "TMB-H tumors >= 10 mutations/megabase",
+          "Recurrent or metastatic disease with PD-L1 positive CPS >= 1 as subsequent therapy",
+          "Melanoma",
+          "NSCLC selected pathways",
+          "Urothelial carcinoma pathway use",
+          "Cervical cancer"
+        ],
+        prior_auth_criteria: [
+          "According to the prescriber, the patient has tried and had inadequate efficacy, significant intolerance, or contraindication to Loqtorzi.",
+          "Documentation required for preferred product step requirement exceptions.",
+          "Tumor is tumor mutational burden-high (TMB-H) [>= 10 mutations/megabase].",
+          "Tumor is programmed death-ligand 1 positive (combined positive score [CPS] >= 1)."
+        ],
+        continuation_criteria: [
+          "Continued clinical benefit.",
+          "No disease progression.",
+          "Current documentation remains on file."
+        ],
+        unproven_indications: [],
+        exclusions: [
+          "Step exceptions denied without required documentation.",
+          "Non-preferred use when preferred pathway criteria are not met.",
+          "Hospital outpatient infusion not allowed in the sample configuration."
+        ],
+        normalized_indications: ["NPC", "MSI_H", "HNSCC", "TMB_H", "MEL", "NSCLC", "UC", "CERV"],
+        tagged_criteria: [
+          { type: "prior_treatment", text: "According to the prescriber, the patient has tried and had inadequate efficacy, significant intolerance, or contraindication to Loqtorzi." },
+          { type: "lab_requirement", text: "Documentation required for preferred product step requirement exceptions." },
+          { type: "biomarker", text: "Tumor is tumor mutational burden-high (TMB-H) [>= 10 mutations/megabase]." },
+          { type: "biomarker", text: "Tumor is programmed death-ligand 1 positive (combined positive score [CPS] >= 1)." }
+        ],
+        notes: "Cigna is the only sample policy provider that explicitly requires documentation in the PA pathway."
+      }
+    ];
+
+    const SAMPLE_LEADERBOARD = [
+      {
+        payer: "BCBS/Anthem",
+        drug: "pembrolizumab",
+        jcode: "J9271",
+        policy_year: 2026,
+        indication_breadth_score: 92,
+        pa_burden_score: 78,
+        step_therapy_score: 100,
+        site_flexibility_score: 85,
+        clinical_strictness_score: 76,
+        overall_score: 84.2,
+        overall_rank: 1,
+        total_payers_ranked: 4,
+        score_breakdown: {
+          indication_breadth: "BCBS covers 14 indications, the most of any tracked policy provider in the sample set.",
+          pa_burden: "Prior auth is still required, but BCBS has fewer criteria and no step therapy.",
+          step_therapy: "No step therapy requirement is present in the sample rule.",
+          site_flexibility: "Physician office, hospital outpatient, and infusion center are all covered.",
+          clinical_strictness: "BCBS uses PD-L1 >= 1% and ECOG 0-2 language, which is less restrictive than UHC."
+        },
+        scored_at: "2026-04-05T08:00:00Z"
+      },
+      {
+        payer: "Aetna",
+        drug: "pembrolizumab",
+        jcode: "J9271",
+        policy_year: 2026,
+        indication_breadth_score: 85,
+        pa_burden_score: 81,
+        step_therapy_score: 100,
+        site_flexibility_score: 80,
+        clinical_strictness_score: 72,
+        overall_score: 79.6,
+        overall_rank: 2,
+        total_payers_ranked: 4,
+        score_breakdown: {
+          indication_breadth: "Aetna covers 10 indications in the sample set.",
+          pa_burden: "PA is required, but there is no step therapy and exclusions are relatively limited.",
+          step_therapy: "No step therapy requirement is present.",
+          site_flexibility: "Aetna prefers physician office infusion and still covers hospital outpatient sites.",
+          clinical_strictness: "Aetna remains more permissive than UHC because the sample NSCLC threshold is PD-L1 >= 1%."
+        },
+        scored_at: "2026-04-05T08:00:00Z"
+      },
+      {
+        payer: "UnitedHealthcare",
+        drug: "pembrolizumab",
+        jcode: "J9271",
+        policy_year: 2026,
+        indication_breadth_score: 78,
+        pa_burden_score: 60,
+        step_therapy_score: 75,
+        site_flexibility_score: 85,
+        clinical_strictness_score: 68,
+        overall_score: 65.3,
+        overall_rank: 3,
+        total_payers_ranked: 4,
+        score_breakdown: {
+          indication_breadth: "UHC covers fewer normalized indications than BCBS and Aetna in the sample.",
+          pa_burden: "Preferred product sequencing and physician attestation reduce the PA score materially.",
+          step_therapy: "Loqtorzi-first logic introduces a moderate step therapy burden.",
+          site_flexibility: "The sample policy is neutral-to-positive on site of care.",
+          clinical_strictness: "The sample NSCLC monotherapy threshold of PD-L1 >= 50% is the most restrictive clinical marker in the dataset."
+        },
+        scored_at: "2026-04-05T08:00:00Z"
+      },
+      {
+        payer: "Cigna",
+        drug: "pembrolizumab",
+        jcode: "J9271",
+        policy_year: 2026,
+        indication_breadth_score: 78,
+        pa_burden_score: 52,
+        step_therapy_score: 75,
+        site_flexibility_score: 70,
+        clinical_strictness_score: 64,
+        overall_score: 61.8,
+        overall_rank: 4,
+        total_payers_ranked: 4,
+        score_breakdown: {
+          indication_breadth: "Cigna covers 9 indications in the sample set.",
+          pa_burden: "Documentation requirements and step edits create the heaviest administrative burden in the sample.",
+          step_therapy: "Loqtorzi-first sequencing lowers the score.",
+          site_flexibility: "Hospital outpatient is excluded in the sample configuration, lowering site flexibility.",
+          clinical_strictness: "Cigna adds documentation requirements and multiple biomarker gates."
+        },
+        scored_at: "2026-04-05T08:00:00Z"
+      }
+    ];
+
+    const SAMPLE_HISTORY = [
+      { payer: "UnitedHealthcare", payer_slug: "uhc", date: "2026-04-01", section_changed: "Oncology Products", severity: "HIGH", change_type: "restricted", change_summary: "UHC added Keytruda Qlex preferred-product sequencing in oncology product tables, making preferred-pathway adherence more important before non-preferred use.", description: "Revised list of UnitedHealthcare preferred and non-preferred oncology products; added Keytruda Qlex as a preferred product in multiple oncology indications.", source: "embedded_history" },
+      { payer: "UnitedHealthcare", payer_slug: "uhc", date: "2026-04-01", section_changed: "Non-Small Cell Lung Cancer", severity: "HIGH", change_type: "restricted", change_summary: "UHC kept the NSCLC monotherapy gate at PD-L1 >= 50%, preserving a clinically narrow first-line access pathway.", description: "Non-Small Cell Lung Cancer Keytruda/Qlex listed with PD-L1 expression positive >= 50% monotherapy pathway.", source: "embedded_history" },
+      { payer: "UnitedHealthcare", payer_slug: "uhc", date: "2026-04-01", section_changed: "Head and Neck Cancers", severity: "MEDIUM", change_type: "added", change_summary: "UHC formalized Loqtorzi-first sequencing for nasopharyngeal carcinoma, adding a preferred-product step in that subpopulation.", description: "Head and Neck Cancers: nasopharyngeal carcinoma aligned to Loqtorzi preferred criteria before Keytruda.", source: "embedded_history" },
+      { payer: "UnitedHealthcare", payer_slug: "uhc", date: "2026-04-01", section_changed: "References", severity: "LOW", change_type: "admin", change_summary: "UHC refreshed references and archived the prior policy version, an administrative update rather than a clinical access change.", description: "Updated CMS and References sections to reflect the most current information; archived previous policy version 2026D0030AP.", source: "embedded_history" },
+      { payer: "UnitedHealthcare", payer_slug: "uhc", date: "2025-10-01", section_changed: "Preferred Oncology Products", severity: "MEDIUM", change_type: "expanded", change_summary: "UHC expanded the preferred-product table across oncology classes, tightening payer steerage but clarifying which brands remain easiest to access.", description: "Expanded preferred oncology product table and refreshed non-preferred pairings.", source: "embedded_history" },
+      { payer: "UnitedHealthcare", payer_slug: "uhc", date: "2025-07-01", section_changed: "Benefit Considerations", severity: "LOW", change_type: "admin", change_summary: "Benefit-language updates refined how the policy should be interpreted without changing the core clinical criteria.", description: "Updated benefit considerations language and related policy references.", source: "embedded_history" },
+      { payer: "UnitedHealthcare", payer_slug: "uhc", date: "2025-04-01", section_changed: "Coverage Rationale", severity: "MEDIUM", change_type: "added", change_summary: "UHC added new oncology-product routing language, increasing the importance of brand-specific coverage strategy.", description: "Added oncology product routing language for preferred versus non-preferred agents.", source: "embedded_history" },
+      { payer: "UnitedHealthcare", payer_slug: "uhc", date: "2024-10-01", section_changed: "Policy Number", severity: "LOW", change_type: "admin", change_summary: "UHC rolled the policy version and refreshed numbering conventions.", description: "Policy number and formatting updated for new annual cycle.", source: "embedded_history" },
+      { payer: "Aetna", payer_slug: "aetna", date: "2026-03-12", section_changed: "Policy Scope", severity: "MEDIUM", change_type: "added", change_summary: "Aetna's 2026 bulletin explicitly adds Keytruda Qlex alongside IV Keytruda, widening the tracked product footprint under one policy.", description: "This Clinical Policy Bulletin addresses pembrolizumab (Keytruda) and pembrolizumab and berahyaluronidase alfa-pmph (Keytruda Qlex) for commercial medical plans.", source: "embedded_history" },
+      { payer: "Aetna", payer_slug: "aetna", date: "2026-03-12", section_changed: "Site of Care", severity: "MEDIUM", change_type: "restricted", change_summary: "Aetna tied Keytruda to its site-of-care utilization management program, adding operational steering around where infusions are performed.", description: "Site of Care Utilization Management Policy applies for pembrolizumab (Keytruda) and Keytruda Qlex.", source: "embedded_history" },
+      { payer: "Aetna", payer_slug: "aetna", date: "2025-11-14", section_changed: "Keytruda Qlex", severity: "MEDIUM", change_type: "expanded", change_summary: "Aetna expanded the policy to include the subcutaneous Keytruda Qlex presentation in the sample history view.", description: "Added new SC Keytruda Qlex content and related administration criteria.", source: "embedded_history" },
+      { payer: "BCBS/Anthem", payer_slug: "bcbs", date: "2026-03-26", section_changed: "Step Therapy Table", severity: "HIGH", change_type: "added", change_summary: "BCBS added 2026 step-therapy table updates tied to Keytruda Qlex, creating new operational edits while leaving IV Keytruda relatively flexible.", description: "Step therapy table updates.", source: "embedded_history" },
+      { payer: "BCBS/Anthem", payer_slug: "bcbs", date: "2026-03-06", section_changed: "Coding", severity: "LOW", change_type: "admin", change_summary: "BCBS refreshed coding for Keytruda Qlex and related ICD-10 mappings, an administrative cleanup rather than a material access shift.", description: "Removed HCPCS NOC C9399 and J9999 effective 3/31/26 and added J9277 effective 4/1/26 for Keytruda Qlex.", source: "embedded_history" },
+      { payer: "BCBS/Anthem", payer_slug: "bcbs", date: "2026-03-01", section_changed: "Keytruda Qlex", severity: "MEDIUM", change_type: "added", change_summary: "BCBS added Keytruda Qlex-specific criteria and a step table, which expands product coverage but adds a new workflow branch.", description: "Add Keytruda Qlex step therapy. Add new step therapy table.", source: "embedded_history" },
+      { payer: "BCBS/Anthem", payer_slug: "bcbs", date: "2025-12-08", section_changed: "Muscle Invasive Bladder Cancer", severity: "MEDIUM", change_type: "expanded", changeSummary: "BCBS broadened coverage by adding the new MIBC use with Padcev.", change_summary: "BCBS expanded coverage to the new muscle invasive bladder cancer indication with Padcev.", description: "Add new FDA indication for use in muscle invasive bladder cancer (MIBC) with Padcev.", source: "embedded_history" },
+      { payer: "BCBS/Anthem", payer_slug: "bcbs", date: "2025-08-15", section_changed: "HNSCC", severity: "MEDIUM", change_type: "expanded", change_summary: "BCBS added resectable HNSCC neoadjuvant and adjuvant language, broadening access into an earlier treatment setting.", description: "Add FDA indication for use in resectable HNSCC as neoadjuvant, adjuvant, and continued single agent therapy for PD-L1 expressing tumors.", source: "embedded_history" },
+      { payer: "Cigna", payer_slug: "cigna", date: "2026-04-01", section_changed: "Keytruda IV", severity: "HIGH", change_type: "restricted", change_summary: "Cigna tightened Keytruda access with explicit preferred-product and documentation language, increasing the burden on prescribers to justify use.", description: "Added documentation required instructions and updated Keytruda IV preferred product criteria.", source: "embedded_history" },
+      { payer: "Cigna", payer_slug: "cigna", date: "2026-04-01", section_changed: "Keytruda Qlex", severity: "MEDIUM", change_type: "added", change_summary: "Cigna added a dedicated Keytruda Qlex pathway for patients who cannot take IV Keytruda or cannot obtain IV access.", description: "Keytruda Qlex is considered medically necessary when the patient has tried and cannot take IV Keytruda or is unable to obtain IV access.", source: "embedded_history" }
+    ];
+
+    const SAMPLE_PAYERS = [
+      { id: 1, name: "Aetna", slug: "aetna", document_count: 1, ingested: true, last_ingested_at: "2026-04-05T08:00:00Z" },
+      { id: 2, name: "UnitedHealthcare", slug: "uhc", document_count: 1, ingested: true, last_ingested_at: "2026-04-05T08:00:00Z" },
+      { id: 3, name: "Cigna", slug: "cigna", document_count: 1, ingested: true, last_ingested_at: "2026-04-05T08:00:00Z" },
+      { id: 4, name: "BCBS/Anthem", slug: "bcbs", document_count: 1, ingested: true, last_ingested_at: "2026-04-05T08:00:00Z" }
+    ];
+
+    const SAMPLE_DRUGS = [
+      { id: 1, canonical_name: "pembrolizumab", brand_name: "Keytruda", hcpcs_code: "J9271", drug_class: "PD-1 inhibitor", aliases: ["pembrolizumab", "keytruda", "keytruda qlex", "j9271"] }
+    ];
+
+    const DRUG_MENU_OPTIONS = [
+      {
+        slug: "pembrolizumab",
+        label: "Keytruda®",
+        code: "J9271",
+        meta: "Live dataset · PD-1 inhibitor",
+        future: false
+      },
+      {
+        slug: "nivolumab",
+        label: "Opdivo®",
+        code: "J9299",
+        meta: "Future scope · PD-1 inhibitor",
+        future: true
+      },
+      {
+        slug: "bevacizumab",
+        label: "Avastin®",
+        code: "J9035",
+        meta: "Future scope · VEGF inhibitor",
+        future: true
+      },
+      {
+        slug: "rituximab",
+        label: "Rituxan®",
+        code: "J9312",
+        meta: "Future scope · CD20 monoclonal antibody",
+        future: true
+      },
+      {
+        slug: "denosumab",
+        label: "Xgeva® / Prolia®",
+        code: "J0897",
+        meta: "Future scope · Supportive care biologic",
+        future: true
+      }
+    ];
+
+    const SAMPLE_HEALTH = { status: "ok", payer_count: 4, drug_count: 1, rule_count: 4 };
+
+    const state = {
+      activePage: "overview",
+      liveData: false,
+      data: {
+        compare: [],
+        leaderboard: [],
+        history: [],
+        payers: [],
+        drugs: [],
+        health: { status: "ok", payer_count: 0, drug_count: 0, rule_count: 0 }
+      },
+      selectedDrugSlug: "pembrolizumab",
+      drugMenuOpen: false,
+      comparisonFilter: "all",
+      historyFilters: { payer: "all", severity: "all", type: "all" },
+      indicationExpanded: {},
+      leaderboardExpanded: null,
+      toasts: [],
+      ingest: {
+        selectedFile: null,
+        selectedPayer: "aetna",
+        logs: [],
+        summary: null,
+        running: false,
+        stageDetails: {}
+      },
+      chat: {
+        open: false,
+        messages: [],
+        unread: 0,
+        draft: ""
+      }
+    };
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function loadSession() {
+      try {
+        const messages = JSON.parse(sessionStorage.getItem("policyrx_chat_messages") || "[]");
+        state.chat.messages = Array.isArray(messages) ? messages : [];
+        state.chat.unread = Number(sessionStorage.getItem("policyrx_chat_unread") || "0");
+        state.activePage = sessionStorage.getItem("policyrx_active_page") || "overview";
+      } catch (error) {
+        state.chat.messages = [];
+      }
+    }
+
+    function persistSession() {
+      sessionStorage.setItem("policyrx_chat_messages", JSON.stringify(state.chat.messages));
+      sessionStorage.setItem("policyrx_chat_unread", String(state.chat.unread));
+      sessionStorage.setItem("policyrx_active_page", state.activePage);
+    }
+
+    function resetChatSession() {
+      state.chat.open = false;
+      state.chat.messages = [];
+      state.chat.unread = 0;
+      state.chat.draft = "";
+      persistSession();
+    }
+
+    function dataset() {
+      return state.data;
+    }
+
+    async function fetchJson(url) {
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`${response.status} ${response.statusText}`);
+      }
+      return response.json();
+    }
+
+    async function refreshData() {
+      try {
+        const [compare, leaderboard, history, payers, drugs, health] = await Promise.all([
+          fetchJson("/api/compare?drug=pembrolizumab"),
+          fetchJson("/api/leaderboard?drug=pembrolizumab"),
+          fetchJson("/api/history?drug=pembrolizumab"),
+          fetchJson("/api/payers"),
+          fetchJson("/api/drugs"),
+          fetchJson("/api/health")
+        ]);
+        state.data = { compare, leaderboard, history, payers, drugs, health };
+        state.liveData = compare.length > 0;
+      } catch (error) {
+        state.liveData = false;
+      }
+      render();
+    }
+
+    function pushToast(tone, text) {
+      const id = `${Date.now()}_${Math.random().toString(16).slice(2)}`;
+      state.toasts = [...state.toasts, { id, tone, text }];
+      renderToasts();
+      window.setTimeout(() => {
+        state.toasts = state.toasts.filter(item => item.id !== id);
+        renderToasts();
+      }, 4000);
+    }
+
+    function formatDate(dateString) {
+      if (!dateString) return "Not listed";
+      const date = new Date(dateString);
+      if (Number.isNaN(date.getTime())) return dateString;
+      return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    }
+
+    function formatDateTime(dateString) {
+      const date = new Date(dateString);
+      if (Number.isNaN(date.getTime())) return dateString || "";
+      return date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    }
+
+    function getOverviewMetrics() {
+      const data = dataset();
+      const compare = data.compare;
+      const leaderboard = [...data.leaderboard].sort((a, b) => a.overall_rank - b.overall_rank);
+      const history = data.history;
+      const leader = leaderboard[0];
+      return {
+        payerCount: compare.length,
+        maxCoveredIndications: Math.max(...compare.map(rule => (rule.covered_indications || []).length)),
+        historyCount: history.length,
+        leaderName: leader ? leader.payer : "None",
+        leaderScore: leader ? leader.overall_score : "-"
+      };
+    }
+
+    function firstClinicalDifference() {
+      const rules = dataset().compare;
+      const aetna = rules.find(rule => rule.payer_slug === "aetna");
+      const uhc = rules.find(rule => rule.payer_slug === "uhc");
+      if (!aetna || !uhc) return null;
+      const aetnaText = JSON.stringify(aetna.prior_auth_criteria).toLowerCase();
+      const uhcText = JSON.stringify(uhc.prior_auth_criteria).toLowerCase();
+      if (aetnaText.includes(">= 1%") && uhcText.includes(">= 50%")) {
+        return "Aetna requires PD-L1 >= 1% for NSCLC first-line. UHC requires >= 50% for the same indication. Patients with PD-L1 1-49% qualify under Aetna but would be denied under UHC.";
+      }
+      return null;
+    }
+
+    function keyDifferences() {
+      const rules = dataset().compare;
+      const leaderboard = dataset().leaderboard;
+      const differences = [];
+      const clinical = firstClinicalDifference();
+      if (clinical) differences.push(clinical);
+
+      const counts = rules.map(rule => ({ payer: rule.payer_name, count: (rule.covered_indications || []).length }));
+      const widest = counts.sort((a, b) => b.count - a.count)[0];
+      const narrowest = counts[counts.length - 1];
+      if (widest && narrowest && widest.count !== narrowest.count) {
+        const percent = Math.round(((widest.count - narrowest.count) / Math.max(narrowest.count, 1)) * 100);
+        differences.push(`${widest.payer} covers ${widest.count} indications — ${percent}% more than ${narrowest.payer}.`);
+      }
+
+      const cigna = rules.find(rule => rule.payer_slug === "cigna");
+      if (cigna && JSON.stringify(cigna.tagged_criteria).includes("lab_requirement")) {
+        differences.push("Cigna is the only policy provider in the sample set requiring documentation within the PA workflow.");
+      }
+
+      if (leaderboard.length > 0) {
+        differences.push(`${leaderboard[0].payer} leads the access leaderboard at ${leaderboard[0].overall_score}, while ${leaderboard[leaderboard.length - 1].payer} trails at ${leaderboard[leaderboard.length - 1].overall_score}.`);
+      }
+      return differences.slice(0, 3);
+    }
+
+    function historyCounts() {
+      const counts = new Map();
+      dataset().history.forEach(entry => {
+        counts.set(entry.payer_slug, (counts.get(entry.payer_slug) || 0) + 1);
+      });
+      return counts;
+    }
+
+    function recentHistoryEntries(limit = 3) {
+      return [...dataset().history]
+        .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+        .slice(0, limit);
+    }
+
+    function indicatorTone(code) {
+      if (["CHL"].includes(code)) return "heme";
+      if (["NSCLC", "NSCLC_1L", "NSCLC_2L", "MEL", "MEL_ADJ", "MEL_UNRESECTABLE", "HNSCC", "UC", "CERV", "HCC", "BTC", "GC", "GEJ", "ESOPH", "ENDOM", "CRC", "MCC", "CSCC", "NPC"].includes(code)) return "solid";
+      return "other";
+    }
+
+    function severityBadge(value) {
+      return `<span class="severity-badge ${escapeHtml(value)}">${escapeHtml(value)}</span>`;
+    }
+
+    function changeBadge(value) {
+      return `<span class="change-badge ${escapeHtml(value)}">${escapeHtml(value.replaceAll("_", " "))}</span>`;
+    }
+
+    function boolPill(value) {
+      if (value === true) return `<span class="bool-pill true">✓ Yes</span>`;
+      if (value === false) return `<span class="bool-pill false">✗ No</span>`;
+      return `<span class="bool-pill null">-</span>`;
+    }
+
+    function scoreTone(score) {
+      if (score > 75) return "green";
+      if (score >= 50) return "amber";
+      return "red";
+    }
+
+    function barTone(score) {
+      if (score > 75) return "tone-green";
+      if (score >= 50) return "tone-amber";
+      return "tone-red";
+    }
+
+    function scoreColor(score) {
+      if (score > 75) return "var(--navy)";
+      if (score >= 50) return "var(--navy-mid)";
+      return "var(--gray-600)";
+    }
+
+    function userFacingError(message) {
+      const text = String(message || "");
+      const lower = text.toLowerCase();
+      if (lower.includes("gemini quota unavailable") || lower.includes("quota exceeded") || lower.includes("resourceexhausted") || lower.includes("limit: 0")) {
+        return "Gemini quota unavailable for this project. Enable billing/quota or switch to a different Google AI project, then retry.";
+      }
+      if (lower.includes("gemini_api_key")) {
+        return "Gemini API key not configured. Add GEMINI_API_KEY and retry.";
+      }
+      return text || "Unexpected ingest error.";
+    }
+
+    function currentDrugOption() {
+      return DRUG_MENU_OPTIONS.find(option => option.slug === state.selectedDrugSlug) || DRUG_MENU_OPTIONS[0];
+    }
+
+    function renderNav() {
+      const data = dataset();
+      const currentDrug = currentDrugOption();
+      const navRoot = document.getElementById("nav-root");
+      navRoot.innerHTML = `
+        <div class="utility-bar">
+          <div class="utility-left">
+            <span class="utility-tag">Medical Benefit Drug Policy Intelligence</span>
+          </div>
+          <div class="utility-right">
+            <span class="status-badge">${data.payers.length} policy providers · 2026</span>
+            ${state.liveData ? `<span class="live-badge"><span class="pulse-dot"></span> Live data</span>` : `<span class="status-badge">Awaiting ingest</span>`}
+          </div>
+        </div>
+        <header class="topbar">
+          <div class="brand-wrap">
+            <div class="brand-stack">
+              <div class="logo"><span class="policy">Policy</span><span class="rx">Rx</span></div>
+              <div class="brand-meta">Coverage intelligence for medical benefit drugs</div>
+            </div>
+          </div>
+          <nav class="nav-tabs">
+            ${["overview", "comparison", "history", "leaderboard", "ingest"].map(page => `
+              <button class="nav-tab ${state.activePage === page ? "active" : ""}" data-page="${page}" type="button">${page.charAt(0).toUpperCase() + page.slice(1)}</button>
+            `).join("")}
+          </nav>
+          <div class="status-wrap">
+            <div class="drug-picker">
+              <button class="drug-selector" type="button" data-drug-toggle="true" aria-expanded="${state.drugMenuOpen ? "true" : "false"}">
+                <span class="drug-selector-label">${escapeHtml(currentDrug.label)} · ${escapeHtml(currentDrug.code)}</span>
+                <span aria-hidden="true">▾</span>
+              </button>
+              ${state.drugMenuOpen ? `
+                <div class="drug-menu">
+                  <div class="drug-menu-head">Drug roadmap</div>
+                  ${DRUG_MENU_OPTIONS.map(option => `
+                    <button
+                      class="drug-option ${option.future ? "future" : "active"}"
+                      type="button"
+                      data-drug-option="${option.slug}"
+                      data-drug-label="${escapeHtml(option.label)}"
+                      data-drug-future="${option.future ? "true" : "false"}"
+                    >
+                      <span>
+                        <span class="drug-option-label">${escapeHtml(option.label)} · ${escapeHtml(option.code)}</span>
+                        <span class="drug-option-meta">${escapeHtml(option.meta)}</span>
+                      </span>
+                      <span class="drug-option-flag">${option.future ? "Future scope" : "Current"}</span>
+                    </button>
+                  `).join("")}
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        </header>
+      `;
+
+      navRoot.querySelectorAll("[data-page]").forEach(button => {
+        button.addEventListener("click", () => {
+          state.activePage = button.dataset.page;
+          persistSession();
+          render();
+        });
+      });
+
+      const drugToggle = navRoot.querySelector("[data-drug-toggle]");
+      if (drugToggle) {
+        drugToggle.addEventListener("click", event => {
+          event.stopPropagation();
+          state.drugMenuOpen = !state.drugMenuOpen;
+          renderNav();
+        });
+      }
+
+      navRoot.querySelectorAll("[data-drug-option]").forEach(button => {
+        button.addEventListener("click", event => {
+          event.stopPropagation();
+          state.drugMenuOpen = false;
+          if (button.dataset.drugFuture === "true") {
+            pushToast("amber", `${button.dataset.drugLabel} is shown as future scope. Live analysis remains on Keytruda for now.`);
+          } else {
+            state.selectedDrugSlug = button.dataset.drugOption;
+          }
+          renderNav();
+        });
+      });
+    }
+
+    function renderOverview() {
+      const metrics = getOverviewMetrics();
+      const leaderboard = [...dataset().leaderboard].sort((a, b) => a.overall_rank - b.overall_rank);
+      const leaders = leaderboard.slice(0, 3);
+      const differences = keyDifferences();
+      const recentHistory = recentHistoryEntries();
+      return `
+        <section class="page-shell">
+          <section class="hero">
+            <h1>PolicyRx turns policy PDFs into clear medical benefit coverage intelligence.</h1>
+            <div class="hero-sub">Pembrolizumab (Keytruda®) · J9271 · 2026 policy provider criteria normalized into a single comparison, history, and access-scoring workflow.</div>
+            <div class="hero-metrics">
+              ${[
+                { label: "Policy Providers Analyzed", value: metrics.payerCount, accent: "blue" },
+                { label: "Max Covered Indications", value: metrics.maxCoveredIndications, accent: "teal" },
+                { label: "Policy History Entries", value: metrics.historyCount, accent: "amber" },
+                { label: "Access Leader", leaderName: metrics.leaderName, leaderScore: metrics.leaderScore, accent: "green", type: "leader" }
+              ].map((item, index) => `
+                <article class="metric-card">
+                  <div class="metric-label">${item.label}</div>
+                  ${item.type === "leader"
+                    ? `<div class="metric-value leader">
+                        <div class="metric-leader-name">${escapeHtml(item.leaderName)}</div>
+                        <div class="metric-leader-score">${escapeHtml(item.leaderScore)}</div>
+                      </div>`
+                    : `<div class="metric-value" data-count="${item.value}" data-raw="${escapeHtml(item.value)}">${escapeHtml(item.value)}</div>`}
+                  <span class="metric-accent ${item.accent}">${item.label}</span>
+                </article>
+              `).join("")}
+            </div>
+          </section>
+
+          <section class="summary-grid">
+            <article class="card card-pad">
+              <div class="card-header">
+                <div>
+                  <div class="card-kicker">Overview</div>
+                  <h2 class="card-title">Access Leaders</h2>
+                </div>
+              </div>
+              <div class="access-rank">
+                ${leaders.map((entry, index) => `
+                  <div class="rank-row">
+                    <div class="rank-medal">${["🥇", "🥈", "🥉"][index] || "•"}</div>
+                    <div>
+                      <div class="rank-name">${escapeHtml(entry.payer)}</div>
+                      <div class="progress"><span class="${barTone(entry.overall_score)}" style="width:${entry.overall_score}%; animation-delay:${index * 100}ms;"></span></div>
+                    </div>
+                    <div class="rank-score">${entry.overall_score}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </article>
+
+            <article class="card card-pad">
+              <div class="card-header">
+                <div>
+                  <div class="card-kicker">Insights</div>
+                  <h2 class="card-title">Key Coverage Differences</h2>
+                </div>
+              </div>
+              <div class="difference-list">
+                ${differences.map(item => `<div class="difference-item">${escapeHtml(item)}</div>`).join("")}
+              </div>
+            </article>
+
+            <article class="card card-pad">
+              <div class="card-header">
+                <div>
+                  <div class="card-kicker">Embedded History</div>
+                  <h2 class="card-title">Recent Policy History</h2>
+                </div>
+              </div>
+              <div class="history-mini-list">
+                ${recentHistory.map(entry => `
+                  <div class="history-mini">
+                    <div class="feed-tags">
+                      ${severityBadge(entry.severity)}
+                      ${changeBadge(entry.change_type)}
+                    </div>
+                    <p><strong>${escapeHtml(entry.payer)}</strong> · ${escapeHtml(entry.change_summary)}</p>
+                  </div>
+                `).join("")}
+              </div>
+            </article>
+          </section>
+
+          <div class="quick-actions">
+            <button class="quick-action blue" type="button" data-page="comparison">Explore Comparison →</button>
+            <button class="quick-action teal" type="button" data-chat-open="true">Ask a Question →</button>
+            <button class="quick-action navy" type="button" data-page="leaderboard">View Leaderboard →</button>
+            <button class="quick-action amber" type="button" data-page="history">Policy History →</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function fieldRows() {
+      const rows = [
+        { key: "prior_auth_required", label: "Prior Auth Required", category: "pa", render: value => boolPill(value) },
+        { key: "step_therapy_required", label: "Step Therapy Required", category: "step", render: value => boolPill(value) },
+        { key: "step_therapy_details", label: "Step Therapy Details", category: "step", render: value => value ? `<div class="mono-cell">${escapeHtml(value)}</div>` : `<div class="mono-cell">-</div>` },
+        { key: "quantity_limits", label: "Quantity Limits", category: "all", render: value => value ? `<div class="mono-cell">${escapeHtml(value)}</div>` : `<div class="mono-cell">-</div>` },
+        { key: "approval_duration_initial", label: "Initial Auth Duration", category: "all", render: value => value ? `<div class="mono-cell">${escapeHtml(value)}</div>` : `<div class="mono-cell">-</div>` },
+        { key: "approval_duration_continuation", label: "Continuation Duration", category: "all", render: value => value ? `<div class="mono-cell">${escapeHtml(value)}</div>` : `<div class="mono-cell">-</div>` },
+        { key: "covered_indications", label: "Covered Indications (count)", category: "indications", render: value => `<div class="mono-cell">${value.length}</div>` },
+        { key: "prior_auth_criteria", label: "PA Criteria (count)", category: "pa", render: value => `<div class="mono-cell">${value.length}</div>` },
+        { key: "exclusions", label: "Exclusions (count)", category: "exclusions", render: value => `<div class="mono-cell">${value.length}</div>` }
+      ];
+      if (state.comparisonFilter === "all") return rows;
+      return rows.filter(row => row.category === state.comparisonFilter);
+    }
+
+    function normalizeCompareValue(row, rule) {
+      const value = rule[row.key];
+      if (Array.isArray(value)) return JSON.stringify(value);
+      if (value && typeof value === "object") return JSON.stringify(value);
+      return String(value);
+    }
+
+    function renderListCell(items, emptyLabel) {
+      const values = Array.isArray(items) ? items.filter(Boolean) : [];
+      if (!values.length) {
+        return `<div class="stacked-list"><div class="stacked-item empty">${escapeHtml(emptyLabel)}</div></div>`;
+      }
+      return `
+        <div class="stacked-list">
+          ${values.map(item => `<div class="stacked-item">${escapeHtml(item)}</div>`).join("")}
+        </div>
+      `;
+    }
+
+    function renderExclusionsTable(rules) {
+      const rows = [
+        {
+          key: "exclusions",
+          label: "Explicit Exclusions",
+          emptyLabel: "No explicit exclusions listed"
+        },
+        {
+          key: "unproven_indications",
+          label: "Unproven / Not Covered",
+          emptyLabel: "No unproven indications listed"
+        }
+      ];
+
+      return `
+        <table class="compare-table exclusions-table">
+          <thead>
+            <tr>
+              <th><span class="field-name">Field</span></th>
+              ${rules.map(rule => `
+                <th>
+                  <span class="payer-head">${escapeHtml(rule.payer_name)}</span>
+                  <span class="payer-date">${escapeHtml(formatDate(rule.effective_date))}</span>
+                </th>
+              `).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(row => {
+              const values = rules.map(rule => JSON.stringify(rule[row.key] || []));
+              const differs = new Set(values).size > 1;
+              return `
+                <tr>
+                  <td><span class="field-name">${escapeHtml(row.label)}</span></td>
+                  ${rules.map(rule => `
+                    <td class="${differs ? "diff-cell" : ""}" ${differs ? 'data-tooltip="This field differs across policy providers"' : ""}>
+                      ${renderListCell(rule[row.key], row.emptyLabel)}
+                    </td>
+                  `).join("")}
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function renderComparison() {
+      const rules = dataset().compare;
+      const filters = [
+        ["all", "All Fields"],
+        ["pa", "PA Requirements"],
+        ["indications", "Indications"],
+        ["step", "Step Therapy"],
+        ["exclusions", "Exclusions"]
+      ];
+      const validFilters = new Set(filters.map(([value]) => value));
+      if (!validFilters.has(state.comparisonFilter)) {
+        state.comparisonFilter = "all";
+      }
+      const rows = fieldRows();
+      return `
+        <section class="page-shell">
+          <div class="page-head">
+            <div class="page-kicker">Comparison</div>
+            <h1 class="page-title">Policy Provider Comparison</h1>
+            <div class="page-subtitle">pembrolizumab (Keytruda®) · J9271 · 2026 Policies</div>
+          </div>
+
+          <div class="pill-bar">
+            ${filters.map(([value, label]) => `
+              <button class="pill-toggle ${state.comparisonFilter === value ? "active" : ""}" data-comparison-filter="${value}" type="button">${label}</button>
+            `).join("")}
+          </div>
+
+          ${rows.length ? `
+            <div class="card comparison-card">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th><span class="field-name">Field</span></th>
+                    ${rules.map(rule => `
+                      <th>
+                        <span class="payer-head">${escapeHtml(rule.payer_name)}</span>
+                        <span class="payer-date">${escapeHtml(formatDate(rule.effective_date))}</span>
+                      </th>
+                    `).join("")}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rows.map(row => {
+                    const values = rules.map(rule => normalizeCompareValue(row, rule));
+                    const differs = new Set(values).size > 1;
+                    return `
+                      <tr>
+                        <td><span class="field-name">${escapeHtml(row.label)}</span></td>
+                        ${rules.map(rule => `
+                          <td class="${differs ? "diff-cell" : ""}" ${differs ? 'data-tooltip="This field differs across policy providers"' : ""}>
+                            ${row.render(rule[row.key])}
+                          </td>
+                        `).join("")}
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          ` : ""}
+
+          ${(state.comparisonFilter === "all" || state.comparisonFilter === "indications") ? `<details class="panel blue" open>
+            <summary>Covered Indications Panel <span>Consolidated drug-specific indication coverage</span></summary>
+            <div class="panel-body">
+              <div class="indication-columns">
+                ${rules.map(rule => {
+                  const items = rule.covered_indications || [];
+                  const expanded = !!state.indicationExpanded[rule.payer_slug];
+                  const visibleItems = expanded ? items : items.slice(0, 8);
+                  return `
+                    <article class="indication-card">
+                      <div class="card-header">
+                        <strong>${escapeHtml(rule.payer_name)}</strong>
+                        <span class="count-badge">${items.length}</span>
+                      </div>
+                      ${visibleItems.map((item, index) => {
+                        const code = (rule.normalized_indications || [])[index] || "OTHER";
+                        return `
+                          <div class="indication-pill ${indicatorTone(code)}">
+                            <span>${escapeHtml(item)}</span>
+                            <span class="indication-code">${escapeHtml(code)}</span>
+                          </div>
+                        `;
+                      }).join("")}
+                      ${items.length > 8 ? `<button class="expand-link" type="button" data-indications-toggle="${rule.payer_slug}">${expanded ? "Show less" : `+${items.length - 8} more`}</button>` : ""}
+                    </article>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          </details>` : ""}
+
+          ${(state.comparisonFilter === "all" || state.comparisonFilter === "pa") ? `<details class="panel navy" open>
+            <summary>PA Criteria Detail Panel <span>Criteria tagged by clinical type</span></summary>
+            <div class="panel-body">
+              <div class="criteria-columns">
+                ${rules.map(rule => `
+                  <article class="criteria-card">
+                    <div class="card-header">
+                      <strong>${escapeHtml(rule.payer_name)}</strong>
+                      <span class="count-badge">${(rule.prior_auth_criteria || []).length}</span>
+                    </div>
+                    ${(rule.tagged_criteria || []).map(entry => `
+                      <div class="criteria-item">
+                        <div class="criteria-type ${escapeHtml(entry.type)}">${escapeHtml(entry.type.replaceAll("_", " "))}</div>
+                        <div>${escapeHtml(entry.text)}</div>
+                      </div>
+                    `).join("")}
+                  </article>
+                `).join("")}
+              </div>
+            </div>
+          </details>` : ""}
+
+          ${(state.comparisonFilter === "all" || state.comparisonFilter === "exclusions") ? `<details class="panel amber" open>
+            <summary>Exclusions Panel <span>Explicit exclusions and unproven use cases across policy providers</span></summary>
+            <div class="panel-body">
+              ${renderExclusionsTable(rules)}
+            </div>
+          </details>` : ""}
+
+          ${(state.comparisonFilter === "all" || state.comparisonFilter === "pa") ? `<div class="callout">
+            <strong>Key Clinical Difference</strong>
+            ${escapeHtml(firstClinicalDifference() || "Aetna's NSCLC PA pathway remains materially more permissive than UHC in the live dataset.")}
+          </div>` : ""}
+        </section>
+      `;
+    }
+
+    function renderHistory() {
+      const data = dataset();
+      const counts = historyCounts();
+      const payers = data.payers;
+      const filtered = data.history.filter(entry => {
+        const payerMatch = state.historyFilters.payer === "all" || entry.payer_slug === state.historyFilters.payer;
+        const severityMatch = state.historyFilters.severity === "all" || entry.severity === state.historyFilters.severity;
+        const typeMatch = state.historyFilters.type === "all" || entry.change_type === state.historyFilters.type;
+        return payerMatch && severityMatch && typeMatch;
+      });
+
+      const grouped = payers.map(payer => ({
+        payer,
+        entries: filtered.filter(entry => entry.payer_slug === payer.slug)
+      }));
+
+      return `
+        <section class="page-shell">
+          <div class="page-head">
+            <div class="page-kicker">Embedded History</div>
+            <h1 class="page-title">Policy History</h1>
+            <div class="page-subtitle">Keytruda-related revision history extracted from 2026 policy provider documents · pembrolizumab</div>
+          </div>
+
+          <div class="summary-strip">
+            ${payers.map(payer => `
+              <span class="tiny-pill">${escapeHtml(payer.name)}: ${counts.get(payer.slug) || 0 ? `${counts.get(payer.slug)} entries` : "No history found"}</span>
+            `).join("")}
+          </div>
+
+          <div class="filter-strip">
+            <select data-history-filter="payer">
+              <option value="all">All Policy Providers</option>
+              ${payers.map(payer => `<option value="${payer.slug}" ${state.historyFilters.payer === payer.slug ? "selected" : ""}>${escapeHtml(payer.name)}</option>`).join("")}
+            </select>
+            <select data-history-filter="severity">
+              ${["all", "HIGH", "MEDIUM", "LOW"].map(value => `<option value="${value}" ${state.historyFilters.severity === value ? "selected" : ""}>${value === "all" ? "All Severities" : value}</option>`).join("")}
+            </select>
+            <select data-history-filter="type">
+              ${["all", "restricted", "expanded", "added", "admin"].map(value => `<option value="${value}" ${state.historyFilters.type === value ? "selected" : ""}>${value === "all" ? "All Types" : value.charAt(0).toUpperCase() + value.slice(1)}</option>`).join("")}
+            </select>
+          </div>
+
+          ${grouped.map(group => `
+            <details class="history-group" open>
+              <summary class="history-header">
+                <h3>${escapeHtml(group.payer.name)}</h3>
+                <span>${group.entries.length} entries</span>
+              </summary>
+              <div class="history-feed">
+                ${group.entries.length ? group.entries.map(entry => `
+                  <article class="feed-card ${escapeHtml(entry.change_type)}">
+                    <div class="feed-top">
+                      <span class="mono-badge">${escapeHtml(String(entry.date))}</span>
+                      <span class="tiny-pill">${escapeHtml(entry.section_changed)}</span>
+                      ${severityBadge(entry.severity)}
+                      ${changeBadge(entry.change_type)}
+                    </div>
+                    <div class="feed-summary">${escapeHtml(entry.change_summary || entry.description)}</div>
+                    <details class="original-text">
+                      <summary>Original text</summary>
+                      <pre>${escapeHtml(entry.description || "No source text captured.")}</pre>
+                    </details>
+                  </article>
+                `).join("") : `
+                  <div class="empty-card">No Keytruda-related revision history found in ${escapeHtml(group.payer.name)}'s 2026 policy document.</div>
+                `}
+              </div>
+            </details>
+          `).join("")}
+        </section>
+      `;
+    }
+
+    function renderLeaderboard() {
+      const rows = [...dataset().leaderboard].sort((a, b) => a.overall_rank - b.overall_rank);
+      return `
+        <section class="page-shell">
+          <div class="page-head">
+            <div class="page-kicker">Access Scoring</div>
+            <h1 class="page-title">Policy Provider Access Leaderboard</h1>
+            <div class="page-subtitle">Who makes it easiest for patients to access Keytruda® (J9271)? · 2026 Policies</div>
+          </div>
+
+          <div class="method-card">
+            <details open>
+              <summary>How We Score Patient Access to Keytruda®</summary>
+              <div class="method-grid">
+                <div>Indication Breadth (29%) — More covered diagnoses = higher score</div><div>29%</div>
+                <div>PA Burden (29%) — Fewer requirements = higher score</div><div>29%</div>
+                <div>Step Therapy (24%) — No step therapy required = higher score</div><div>24%</div>
+                <div>Clinical Strictness (18%) — Less restrictive biomarker thresholds = higher</div><div>18%</div>
+              </div>
+              <p>Score range: 0-100. Higher = easier patient access to treatment. Source: Extracted from official 2026 policy provider documents via Gemini.</p>
+            </details>
+          </div>
+
+          <div class="card leaderboard-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Policy Provider</th>
+                  <th>Overall</th>
+                  <th>Indication</th>
+                  <th>PA Burden</th>
+                  <th>Step Therapy</th>
+                  <th>Clinical</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(entry => `
+                  <tr class="leaderboard-row" data-leaderboard-row="${escapeHtml(entry.payer)}">
+                    <td>${["🥇", "🥈", "🥉"][entry.overall_rank - 1] || entry.overall_rank}</td>
+                    <td><strong>${escapeHtml(entry.payer)}</strong></td>
+                    <td>
+                      <div class="score-wrap">
+                        <div class="score-bar"><span class="${barTone(entry.overall_score)}" style="width:${entry.overall_score}%; animation-delay:${(entry.overall_rank - 1) * 100}ms;"></span></div>
+                        <span class="overall-value" style="color:${scoreColor(entry.overall_score)}">${entry.overall_score}</span>
+                      </div>
+                    </td>
+                    <td>${entry.indication_breadth_score}</td>
+                    <td>${entry.pa_burden_score}</td>
+                    <td>${entry.step_therapy_score}</td>
+                    <td>${entry.clinical_strictness_score}</td>
+                  </tr>
+                  <tr class="leader-detail ${state.leaderboardExpanded === entry.payer ? "open" : ""}">
+                    <td colspan="7">
+                      <div class="detail-grid">
+                        ${[
+                          ["Indication Breadth", entry.indication_breadth_score, entry.score_breakdown.indication_breadth],
+                          ["PA Burden", entry.pa_burden_score, entry.score_breakdown.pa_burden],
+                          ["Step Therapy", entry.step_therapy_score, entry.score_breakdown.step_therapy],
+                          ["Clinical Strictness", entry.clinical_strictness_score, entry.score_breakdown.clinical_strictness]
+                        ].map(row => `
+                          <div class="detail-item">
+                            <strong>${row[0]}</strong>
+                            <span>${row[1]}/100</span>
+                            <span>${escapeHtml(row[2])}</span>
+                          </div>
+                        `).join("")}
+                      </div>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="export-row">
+            <button class="ghost-button" type="button" id="csv-export">Download as CSV</button>
+            <button class="ghost-button" type="button" id="json-copy">Copy JSON</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderIngest() {
+      const summary = state.ingest.summary;
+      const logs = state.ingest.logs;
+      return `
+        <section class="page-shell">
+          <div class="page-head">
+            <div class="page-kicker">Ingest</div>
+            <h1 class="page-title">Ingest PDFs</h1>
+            <div class="page-subtitle">Upload a 2026 policy provider PDF and stream each extraction stage live.</div>
+          </div>
+
+          <section class="ingest-layout">
+            <article class="form-card card">
+              <div class="card-header">
+                <div>
+                  <div class="card-kicker">SSE Ingest</div>
+                  <h2 class="card-title">Run Extraction</h2>
+                </div>
+              </div>
+              <div class="form-row">
+                <label>
+                  <span class="label">Policy Provider</span>
+                  <select class="custom-select" id="payer-select">
+                    <option value="aetna" ${state.ingest.selectedPayer === "aetna" ? "selected" : ""}>Aetna</option>
+                    <option value="uhc" ${state.ingest.selectedPayer === "uhc" ? "selected" : ""}>UnitedHealthcare</option>
+                    <option value="bcbs" ${state.ingest.selectedPayer === "bcbs" ? "selected" : ""}>BCBS/Anthem</option>
+                    <option value="cigna" ${state.ingest.selectedPayer === "cigna" ? "selected" : ""}>Cigna</option>
+                  </select>
+                </label>
+                <label>
+                  <span class="label">Policy Year</span>
+                  <div class="year-display">2026 — All policies are 2026. Embedded history is extracted automatically.</div>
+                </label>
+              </div>
+              <label class="dropzone" id="dropzone">
+                <input id="pdf-input" type="file" accept="application/pdf">
+                <div style="font-size:40px; color:var(--blue);">⌁</div>
+                <div style="font-size:16px; color:var(--gray-600);">Drop 2026 policy PDF here</div>
+                <div style="margin-top:6px; color:var(--blue); text-decoration:underline;">or click to browse</div>
+                <div class="file-meta">${state.ingest.selectedFile ? `${escapeHtml(state.ingest.selectedFile.name)} · ${Math.round(state.ingest.selectedFile.size / 1024)} KB` : "No file selected yet"}</div>
+              </label>
+              <div class="ingest-actions">
+                <button class="primary-button" id="run-ingest" type="button" ${state.ingest.running ? "disabled" : ""}>Run PDF Ingest</button>
+              </div>
+              <div class="pipeline-log" id="pipeline-log">
+                ${logs.length ? logs.map(line => `<div class="log-line ${line.status}">${escapeHtml(line.text)}</div>`).join("") : "Awaiting upload.\n[00:00:00] > PDF extraction...\n[00:00:00] > Gemini extraction...\n[00:00:00] > History extraction..."}
+              </div>
+            </article>
+
+            ${summary ? `
+              <article class="summary-card card" style="margin-top:20px; border-left:4px solid var(--blue);">
+                <div class="card-header">
+                  <div>
+                    <div class="card-kicker">Result Summary</div>
+                    <h2 class="card-title">${escapeHtml(summary.payer)} · ${escapeHtml(summary.status)}</h2>
+                  </div>
+                </div>
+                <div class="summary-grid-2">
+                  ${[
+                    ["Indications", summary.indications ?? "-"],
+                    ["PA Required", summary.paRequired ?? "-"],
+                    ["Step Therapy", summary.stepTherapy ?? "-"],
+                    ["History Entries", summary.historyEntries ?? "-"],
+                    ["Rank", summary.rank ?? "-"]
+                  ].map(item => `
+                    <div class="summary-cell">
+                      <div class="summary-cell-label">${item[0]}</div>
+                      <div class="summary-cell-value">${escapeHtml(String(item[1]))}</div>
+                    </div>
+                  `).join("")}
+                </div>
+                <div class="ingest-actions">
+                  <button class="secondary-button" type="button" data-page="comparison">View in Comparison →</button>
+                  <button class="secondary-button" type="button" data-page="leaderboard">View Leaderboard →</button>
+                </div>
+              </article>
+            ` : ""}
+          </section>
+        </section>
+      `;
+    }
+
+    function renderEmpty(title, text) {
+      return `
+        <section class="page-shell">
+          <div class="empty-card card">
+            <h2 class="card-title">${escapeHtml(title)}</h2>
+            <p>${escapeHtml(text)}</p>
+            <button class="secondary-button" type="button" data-page="ingest">Open PDF Ingest</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPage() {
+      const pageRoot = document.getElementById("page-root");
+      const data = dataset();
+      let html = "";
+      if (!data.compare.length && state.activePage !== "ingest") {
+        html = renderEmpty("No Policy Data Ingested Yet", "Ingest the four policy provider PDFs first. Comparison, leaderboard, history, and policy chat only render after real extraction results exist in the database.");
+      } else {
+        if (state.activePage === "overview") html = renderOverview();
+        if (state.activePage === "comparison") html = renderComparison();
+        if (state.activePage === "history") html = renderHistory();
+        if (state.activePage === "leaderboard") html = renderLeaderboard();
+        if (state.activePage === "ingest") html = renderIngest();
+      }
+      pageRoot.innerHTML = html;
+      bindPageEvents();
+      animateMetricCounts();
+    }
+
+    function renderToasts() {
+      const toastRoot = document.getElementById("toast-root");
+      toastRoot.innerHTML = state.toasts.map(toast => `<div class="toast ${toast.tone}">${escapeHtml(toast.text)}</div>`).join("");
+    }
+
+    function renderChat() {
+      const chatRoot = document.getElementById("chat-root");
+      const messages = state.chat.messages;
+      const showWelcome = messages.length === 0;
+      chatRoot.innerHTML = `
+        ${state.chat.open ? `
+          <section class="chat-panel">
+            <div class="chat-head">
+              <div class="chat-head-left">
+                <span>💬</span>
+                <div>
+                  <h3 class="chat-title">PolicyRx Guide</h3>
+                  <div class="chat-powered">Powered by Gemini</div>
+                </div>
+              </div>
+              <button class="chat-close" type="button" id="chat-close">×</button>
+            </div>
+            <div class="chat-accent"></div>
+            <div class="chat-thread" id="chat-thread">
+              ${showWelcome ? `
+                <div class="chat-welcome">
+                  Hi! I'm PolicyRx Guide. I can answer questions about Keytruda® coverage across Aetna, UHC, BCBS, and Cigna 2026 policy provider documents. Try asking:
+                  <div class="chat-chips">
+                    ${QUICK_CHAT_PROMPTS.map(prompt => `<button class="chat-chip" type="button" data-chat-prompt="${escapeHtml(prompt)}">${escapeHtml(prompt)}</button>`).join("")}
+                  </div>
+                </div>
+              ` : ""}
+              ${messages.map(message => `
+                <div class="message ${message.role} ${message.error ? "error" : ""}">
+                  <div class="bubble">
+                    ${message.typing ? `<div class="typing"><span></span><span></span><span></span></div>` : escapeHtml(message.text)}
+                  </div>
+                  ${message.sources?.length ? `<div class="source-row">${message.sources.map(source => `<span class="source-pill">${escapeHtml(source)}</span>`).join("")}</div>` : ""}
+                  <div class="message-time">${escapeHtml(formatDateTime(message.time))}</div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="chat-input-wrap">
+              <textarea class="chat-input" id="chat-input" placeholder="Ask PolicyRx Guide about Keytruda · ⌘K / Ctrl+K">${escapeHtml(state.chat.draft)}</textarea>
+              <button class="chat-send" id="chat-send" type="button" ${!state.chat.draft.trim() ? "disabled" : ""}>↑</button>
+            </div>
+          </section>
+        ` : ""}
+        <button class="chat-fab" type="button" id="chat-fab" aria-label="Open PolicyRx Guide">
+          💬
+          ${state.chat.unread > 0 ? `<span class="chat-badge">${state.chat.unread}</span>` : ""}
+        </button>
+        <div class="chat-tooltip">Ask PolicyRx Guide</div>
+      `;
+
+      const fab = document.getElementById("chat-fab");
+      fab.addEventListener("click", () => {
+        if (state.chat.open) {
+          resetChatSession();
+        } else {
+          state.chat.open = true;
+          state.chat.unread = 0;
+          persistSession();
+        }
+        renderChat();
+        if (state.chat.open) focusChatInput();
+      });
+
+      if (state.chat.open) {
+        document.getElementById("chat-close").addEventListener("click", () => {
+          resetChatSession();
+          renderChat();
+        });
+        document.querySelectorAll("[data-chat-prompt]").forEach(button => {
+          button.addEventListener("click", () => {
+            sendChatMessage(button.dataset.chatPrompt);
+          });
+        });
+        const input = document.getElementById("chat-input");
+        input.addEventListener("input", () => {
+          state.chat.draft = input.value;
+          persistSession();
+          renderChatInputOnly();
+        });
+        input.addEventListener("keydown", event => {
+          if (event.key === "Enter" && !event.shiftKey) {
+            event.preventDefault();
+            if (state.chat.draft.trim()) sendChatMessage(state.chat.draft.trim());
+          }
+        });
+        document.getElementById("chat-send").addEventListener("click", () => {
+          if (state.chat.draft.trim()) sendChatMessage(state.chat.draft.trim());
+        });
+        autoResizeTextarea(input);
+        scrollChatToBottom();
+      }
+    }
+
+    function renderChatInputOnly() {
+      const input = document.getElementById("chat-input");
+      const send = document.getElementById("chat-send");
+      if (input) {
+        input.value = state.chat.draft;
+        autoResizeTextarea(input);
+      }
+      if (send) {
+        send.disabled = !state.chat.draft.trim();
+      }
+    }
+
+    function autoResizeTextarea(input) {
+      input.style.height = "auto";
+      input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
+    }
+
+    function focusChatInput() {
+      window.setTimeout(() => {
+        const input = document.getElementById("chat-input");
+        if (input) input.focus();
+      }, 10);
+    }
+
+    function scrollChatToBottom() {
+      const thread = document.getElementById("chat-thread");
+      if (thread) thread.scrollTo({ top: thread.scrollHeight, behavior: "smooth" });
+    }
+
+    async function sendChatMessage(question) {
+      state.chat.open = true;
+      state.chat.draft = "";
+      const time = new Date().toISOString();
+      state.chat.messages.push({ role: "user", text: question, time });
+      state.chat.messages.push({ role: "assistant", text: "", time: new Date().toISOString(), typing: true });
+      persistSession();
+      renderChat();
+
+      try {
+        const response = await fetch("/api/query", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question, drug: "pembrolizumab" })
+        });
+        const payload = await response.json();
+        state.chat.messages = state.chat.messages.filter(message => !message.typing);
+        if (!response.ok) throw new Error(payload.detail || "Unable to query policy database.");
+        state.chat.messages.push({
+          role: "assistant",
+          text: payload.answer,
+          sources: payload.sources || [],
+          time: new Date().toISOString()
+        });
+        if (!state.chat.open) state.chat.unread += 1;
+      } catch (error) {
+        state.chat.messages = state.chat.messages.filter(message => !message.typing);
+        state.chat.messages.push({
+          role: "assistant",
+          text: "Sorry, I couldn't reach the policy database. Please check that PDFs have been ingested.",
+          error: true,
+          time: new Date().toISOString()
+        });
+        pushToast("red", userFacingError(error.message));
+      }
+      persistSession();
+      renderChat();
+    }
+
+    function bindPageEvents() {
+      document.querySelectorAll("[data-page]").forEach(button => {
+        button.addEventListener("click", () => {
+          state.activePage = button.dataset.page;
+          persistSession();
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-chat-open]").forEach(button => {
+        button.addEventListener("click", () => {
+          state.chat.open = true;
+          state.chat.unread = 0;
+          persistSession();
+          renderChat();
+          focusChatInput();
+        });
+      });
+
+      document.querySelectorAll("[data-comparison-filter]").forEach(button => {
+        button.addEventListener("click", () => {
+          state.comparisonFilter = button.dataset.comparisonFilter;
+          renderPage();
+        });
+      });
+
+      document.querySelectorAll("[data-indications-toggle]").forEach(button => {
+        button.addEventListener("click", () => {
+          const payer = button.dataset.indicationsToggle;
+          state.indicationExpanded[payer] = !state.indicationExpanded[payer];
+          renderPage();
+        });
+      });
+
+      document.querySelectorAll("[data-history-filter]").forEach(select => {
+        select.addEventListener("change", () => {
+          state.historyFilters[select.dataset.historyFilter] = select.value;
+          renderPage();
+        });
+      });
+
+      document.querySelectorAll("[data-leaderboard-row]").forEach(row => {
+        row.addEventListener("click", () => {
+          const payer = row.dataset.leaderboardRow;
+          state.leaderboardExpanded = state.leaderboardExpanded === payer ? null : payer;
+          renderPage();
+        });
+      });
+
+      const csvExport = document.getElementById("csv-export");
+      if (csvExport) {
+        csvExport.addEventListener("click", downloadLeaderboardCsv);
+      }
+      const jsonCopy = document.getElementById("json-copy");
+      if (jsonCopy) {
+        jsonCopy.addEventListener("click", () => copyText(jsonCopy, JSON.stringify(dataset().leaderboard, null, 2)));
+      }
+
+      document.querySelectorAll("[data-copy]").forEach(button => {
+        button.addEventListener("click", () => copyText(button, button.dataset.copy));
+      });
+
+      const payerSelect = document.getElementById("payer-select");
+      if (payerSelect) {
+        payerSelect.addEventListener("change", () => {
+          state.ingest.selectedPayer = payerSelect.value;
+        });
+      }
+
+      const pdfInput = document.getElementById("pdf-input");
+      const dropzone = document.getElementById("dropzone");
+      if (pdfInput && dropzone) {
+        pdfInput.addEventListener("change", () => {
+          state.ingest.selectedFile = pdfInput.files?.[0] || null;
+          renderPage();
+        });
+        dropzone.addEventListener("dragover", event => {
+          event.preventDefault();
+          dropzone.classList.add("dragover");
+        });
+        dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+        dropzone.addEventListener("drop", event => {
+          event.preventDefault();
+          dropzone.classList.remove("dragover");
+          const file = event.dataTransfer?.files?.[0];
+          if (file) {
+            state.ingest.selectedFile = file;
+            renderPage();
+          }
+        });
+      }
+
+      const runButton = document.getElementById("run-ingest");
+      if (runButton) {
+        runButton.addEventListener("click", runIngest);
+      }
+    }
+
+    function copyText(button, text) {
+      navigator.clipboard.writeText(text);
+      button.classList.add("copied");
+      const original = button.textContent;
+      button.textContent = "Copied! ✓";
+      window.setTimeout(() => {
+        button.classList.remove("copied");
+        button.textContent = original;
+      }, 1500);
+    }
+
+    function animateMetricCounts() {
+      document.querySelectorAll("[data-count]").forEach(node => {
+        if (!node.dataset.count || node.dataset.animated === "true") return;
+        const target = Number(node.dataset.count);
+        if (Number.isNaN(target)) return;
+        node.dataset.animated = "true";
+        const start = performance.now();
+        const duration = 800;
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          node.textContent = Math.round(progress * target);
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    function logLineFromEvent(event) {
+      const timestamp = new Date().toLocaleTimeString("en-US", { hour12: false });
+      const marker = event.status === "done" ? "✓" : event.status === "error" ? "✗" : event.status === "skipped" ? "-" : ">";
+      const detail = Object.values(event.details || {}).filter(Boolean).join(", ");
+      return {
+        status: event.status,
+        text: `[${timestamp}] ${marker} ${event.stage.padEnd(22)} ${event.duration_ms ? `${event.duration_ms}ms`.padEnd(8) : ""} ${event.message}${detail ? `    ${detail}` : ""}`
+      };
+    }
+
+    async function runIngest() {
+      if (!state.ingest.selectedFile || state.ingest.running) return;
+      state.ingest.running = true;
+      state.ingest.logs = [];
+      state.ingest.summary = null;
+      state.ingest.stageDetails = {};
+      renderPage();
+
+      const formData = new FormData();
+      formData.append("file", state.ingest.selectedFile);
+      formData.append("payer", state.ingest.selectedPayer);
+      formData.append("year", "2026");
+
+      try {
+        const response = await fetch("/api/ingest", { method: "POST", body: formData });
+        if (!response.body) throw new Error("Streaming not available in this browser.");
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const chunks = buffer.split("\n\n");
+          buffer = chunks.pop() || "";
+          chunks.forEach(chunk => {
+            const line = chunk.split("\n").find(item => item.startsWith("data: "));
+            if (!line) return;
+            const event = JSON.parse(line.slice(6));
+            state.ingest.stageDetails[event.stage] = event.details || {};
+            state.ingest.logs.push(logLineFromEvent(event));
+            renderPage();
+            if (event.stage === "complete" && event.status === "done") {
+              const details = state.ingest.stageDetails;
+              state.ingest.summary = {
+                payer: event.details.payer,
+                status: "Ingested",
+                indications: details.gemini_extraction?.indications_found ?? "-",
+                paRequired: details.gemini_extraction?.pa_required === true ? "Yes" : details.gemini_extraction?.pa_required === false ? "No" : "-",
+                stepTherapy: details.gemini_extraction?.step_therapy === true ? "Yes" : details.gemini_extraction?.step_therapy === false ? "No" : "-",
+                historyEntries: details.history_extraction?.changes_found ?? "-",
+                rank: details.scoring?.rank ? `#${details.scoring.rank}` : "-"
+              };
+              pushToast("green", `${event.details.payer} 2026 ingested · ${details.history_extraction?.changes_found ?? 0} history entries extracted`);
+            }
+            if (event.status === "error") {
+              const errorText = userFacingError(event.message);
+              state.ingest.summary = {
+                payer: state.ingest.selectedPayer.toUpperCase(),
+                status: errorText,
+                indications: "-",
+                paRequired: "-",
+                stepTherapy: "-",
+                historyEntries: "-",
+                rank: "-"
+              };
+              pushToast("red", errorText);
+            }
+          });
+        }
+      } catch (error) {
+        const errorText = userFacingError(error.message);
+        state.ingest.logs.push({ status: "error", text: `[${new Date().toLocaleTimeString("en-US", { hour12: false })}] ✗ ingest                ${errorText}` });
+        pushToast("red", errorText);
+      } finally {
+        state.ingest.running = false;
+        renderPage();
+        await refreshData();
+      }
+    }
+
+    function downloadLeaderboardCsv() {
+      const rows = dataset().leaderboard;
+      const header = ["rank", "payer", "overall", "indication", "pa_burden", "step_therapy", "clinical_strictness"];
+      const lines = [
+        header.join(","),
+        ...rows.map(entry => [
+          entry.overall_rank,
+          `"${entry.payer}"`,
+          entry.overall_score,
+          entry.indication_breadth_score,
+          entry.pa_burden_score,
+          entry.step_therapy_score,
+          entry.clinical_strictness_score
+        ].join(","))
+      ];
+      const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "policyrx_leaderboard.csv";
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function render() {
+      persistSession();
+      renderNav();
+      renderPage();
+      renderChat();
+      renderToasts();
+    }
+
+    document.addEventListener("keydown", event => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (state.chat.open) {
+          resetChatSession();
+        } else {
+          state.chat.open = true;
+          state.chat.unread = 0;
+          persistSession();
+        }
+        renderChat();
+        if (state.chat.open) focusChatInput();
+      }
+    });
+
+    document.addEventListener("click", event => {
+      const picker = document.querySelector(".drug-picker");
+      if (state.drugMenuOpen && picker && !picker.contains(event.target)) {
+        state.drugMenuOpen = false;
+        renderNav();
+      }
+    });
+
+    loadSession();
+    render();
+    refreshData();
+  </script>
+</body>
+</html>

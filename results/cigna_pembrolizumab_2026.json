@@ -1,0 +1,948 @@
+{
+  "payer": "Cigna",
+  "payer_slug": "cigna",
+  "drug": "pembrolizumab",
+  "policy_year": 2026,
+  "document_format": "broad_oncology",
+  "pdf_filename": "cigna_keytruda_r3glrslv.pdf",
+  "pdf_pages": 51,
+  "pdf_chars": 109363,
+  "filtered_chars": 8381,
+  "rule_id": 1,
+  "policy_document_id": 1,
+  "canonical_name": "pembrolizumab",
+  "jcode": "J9271",
+  "extraction": {
+    "payer": "Cigna",
+    "policy_id": "1403",
+    "effective_date": "2025-01-01",
+    "drug_name_in_doc": "Keytruda, Keytruda IV, Keytruda Qlex",
+    "hcpcs_code": "J9271",
+    "prior_auth_required": true,
+    "covered_indications": [
+      "Mismatch Repair Deficient (dMMR) or Microsatellite Instability-High (MSI-H) Solid Tumors - Monotherapy. (Examples of solid tumors include ampullary adenocarcinoma, biliary tract cancer, breast cancer, esophageal and esophagogastric junction cancer, gastric cancer, hepatocellular cancer, and ovarian cancer).",
+      "Nasopharyngeal Carcinoma.",
+      "Head and Neck Squamous Cell Carcinoma other than nasopharyngeal carcinoma.",
+      "Recurrent or metastatic disease, tumor is programmed death-ligand 1 positive (combined positive score [CPS] ≥ 1), and medication is used as subsequent therapy.",
+      "Tumor is tumor mutational burden-high (TMB-H) [≥ 10 mutations/megabase]."
+    ],
+    "prior_auth_criteria": [
+      "When the Oncology Medications criteria above the table are met.",
+      "For Keytruda IV (pembrolizumab intravenous infusion) for Nasopharyngeal Carcinoma or Head and Neck Squamous Cell Carcinoma other than nasopharyngeal carcinoma: According to the prescriber, the patient has tried, and has had inadequate efficacy or significant intolerance or patient has a contraindication to Loqtorzi; OR Patient has been started on Keytruda IV or Keytruda Qlex.",
+      "For Keytruda Qlex (pembrolizumab and berahyaluronidase alpha-pmph subcutaneous injection): Patient has tried and cannot take Keytruda intravenous (IV) [may require prior authorization]; OR Patient is unable to obtain IV access."
+    ],
+    "step_therapy_required": true,
+    "step_therapy_details": "For Keytruda IV (for Nasopharyngeal Carcinoma or Head and Neck Squamous Cell Carcinoma other than nasopharyngeal carcinoma), the patient has tried, and has had inadequate efficacy or significant intolerance or patient has a contraindication to Loqtorzi. For Keytruda Qlex, the patient has tried and cannot take Keytruda intravenous (IV) [may require prior authorization]. The policy states Keytruda has preferred product criteria for Employer Plans and Individual and Family Plans, but does not detail what specific drugs must be tried first for its general use.",
+    "quantity_limits": null,
+    "site_of_care": {
+      "physician_office": "not_mentioned",
+      "hospital_outpatient": "not_mentioned",
+      "ambulatory_infusion_center": "not_mentioned",
+      "home_infusion": "not_mentioned",
+      "restrictions_noted": false,
+      "restriction_details": null
+    },
+    "approval_duration_initial": null,
+    "approval_duration_continuation": null,
+    "continuation_criteria": [],
+    "unproven_indications": [],
+    "exclusions": [],
+    "notes": "The specific content of the 'Oncology Medications criteria above the table' is referenced multiple times as a requirement for coverage but is not provided within the extracted text."
+  },
+  "normalized": {
+    "payer": "Cigna",
+    "policy_id": "1403",
+    "effective_date": "2025-01-01",
+    "drug_name_in_doc": "Keytruda, Keytruda IV, Keytruda Qlex",
+    "hcpcs_code": "J9271",
+    "prior_auth_required": true,
+    "covered_indications": [
+      "Mismatch Repair Deficient (dMMR) or Microsatellite Instability-High (MSI-H) Solid Tumors - Monotherapy. (Examples of solid tumors include ampullary adenocarcinoma, biliary tract cancer, breast cancer, esophageal and esophagogastric junction cancer, gastric cancer, hepatocellular cancer, and ovarian cancer).",
+      "Nasopharyngeal Carcinoma.",
+      "Head and Neck Squamous Cell Carcinoma other than nasopharyngeal carcinoma.",
+      "Recurrent or metastatic disease, tumor is programmed death-ligand 1 positive (combined positive score [CPS] ≥ 1), and medication is used as subsequent therapy.",
+      "Tumor is tumor mutational burden-high (TMB-H) [≥ 10 mutations/megabase]."
+    ],
+    "prior_auth_criteria": [
+      "When the Oncology Medications criteria above the table are met.",
+      "For Keytruda IV (pembrolizumab intravenous infusion) for Nasopharyngeal Carcinoma or Head and Neck Squamous Cell Carcinoma other than nasopharyngeal carcinoma: According to the prescriber, the patient has tried, and has had inadequate efficacy or significant intolerance or patient has a contraindication to Loqtorzi; OR Patient has been started on Keytruda IV or Keytruda Qlex.",
+      "For Keytruda Qlex (pembrolizumab and berahyaluronidase alpha-pmph subcutaneous injection): Patient has tried and cannot take Keytruda intravenous (IV) [may require prior authorization]; OR Patient is unable to obtain IV access."
+    ],
+    "step_therapy_required": true,
+    "step_therapy_details": "For Keytruda IV (for Nasopharyngeal Carcinoma or Head and Neck Squamous Cell Carcinoma other than nasopharyngeal carcinoma), the patient has tried, and has had inadequate efficacy or significant intolerance or patient has a contraindication to Loqtorzi. For Keytruda Qlex, the patient has tried and cannot take Keytruda intravenous (IV) [may require prior authorization]. The policy states Keytruda has preferred product criteria for Employer Plans and Individual and Family Plans, but does not detail what specific drugs must be tried first for its general use.",
+    "quantity_limits": null,
+    "site_of_care": {
+      "physician_office": "not_mentioned",
+      "hospital_outpatient": "not_mentioned",
+      "ambulatory_infusion_center": "not_mentioned",
+      "home_infusion": "not_mentioned",
+      "restrictions_noted": false,
+      "restriction_details": null
+    },
+    "approval_duration_initial": null,
+    "approval_duration_continuation": null,
+    "continuation_criteria": [],
+    "unproven_indications": [],
+    "exclusions": [],
+    "notes": "The specific content of the 'Oncology Medications criteria above the table' is referenced multiple times as a requirement for coverage but is not provided within the extracted text.",
+    "normalized_indications": [
+      "DMMR",
+      "NPC",
+      "TMB_H"
+    ],
+    "tagged_criteria": [
+      {
+        "type": "other",
+        "text": "When the Oncology Medications criteria above the table are met."
+      },
+      {
+        "type": "prescriber",
+        "text": "For Keytruda IV (pembrolizumab intravenous infusion) for Nasopharyngeal Carcinoma or Head and Neck Squamous Cell Carcinoma other than nasopharyngeal carcinoma: According to the prescriber, the patient has tried, and has had inadequate efficacy or significant intolerance or patient has a contraindication to Loqtorzi; OR Patient has been started on Keytruda IV or Keytruda Qlex."
+      },
+      {
+        "type": "prior_treatment",
+        "text": "For Keytruda Qlex (pembrolizumab and berahyaluronidase alpha-pmph subcutaneous injection): Patient has tried and cannot take Keytruda intravenous (IV) [may require prior authorization]; OR Patient is unable to obtain IV access."
+      }
+    ],
+    "unmapped_indications": [
+      "Recurrent or metastatic disease, tumor is programmed death-ligand 1 positive (combined positive score [CPS] ≥ 1), and medication is used as subsequent therapy."
+    ]
+  },
+  "history_entries": [
+    {
+      "date": "2024-05-15",
+      "section_changed": "Appendiceal, Colon or Rectal Cancer (Employer Plans)",
+      "description": "Added preferred product step requirement through Lonsurf for Employer Plans",
+      "change_type": "restricted",
+      "severity": "MEDIUM",
+      "change_summary": "For Employer Plans, patients with appendiceal, colon, or rectal cancer now face a new restriction, requiring a trial of Lonsurf before other preferred products can be accessed. This may delay access to some treatments for these patients."
+    },
+    {
+      "date": "2024-05-15",
+      "section_changed": "Krazati",
+      "description": "Added has brain metastases exception to the sotorasib (Lumakras) preferred product step requirement",
+      "change_type": "expanded",
+      "severity": "LOW",
+      "change_summary": "An exception has been added to Krazati's preferred product requirements for patients with brain metastases, potentially allowing quicker access to Krazati for this specific high-need population without first trying sotorasib (Lumakras)."
+    },
+    {
+      "date": "2024-06-01",
+      "section_changed": "Augtyro (ROS1-positive non-small cell lung cancer, Employer Plans)",
+      "description": "Added preferred product step requirement through Rozlytrek for Employer Plans",
+      "change_type": "restricted",
+      "severity": "MEDIUM",
+      "change_summary": "Employer Plans now require a step-through Rozlytrek for patients with ROS1-positive non-small cell lung cancer seeking Augtyro, potentially delaying access to Augtyro for some patients."
+    },
+    {
+      "date": "2024-06-01",
+      "section_changed": "Abraxane and Paclitaxel albumin-bound (Cigna Pathwell Specialty Drug List Plans)",
+      "description": "Updated Abraxane and Paclitaxel albumin-bound preferred product requirement criteria on Cigna Pathwell Specialty Drug List Plans",
+      "change_type": "admin",
+      "severity": "MEDIUM",
+      "change_summary": "The preferred product criteria for Abraxane and Paclitaxel albumin-bound have been updated for Cigna Pathwell Specialty Drug List Plans, which may alter patient access to these medications. Further details are needed to assess the exact impact on access."
+    },
+    {
+      "date": "2024-07-01",
+      "section_changed": "Alunbrig/Zykadia (Non-Small Cell Lung Cancer – anaplastic lymphoma kinase (ALK)-positive, Employer and Individual and Family Plans)",
+      "description": "Added preferred product step requirement through Alecensa for Employer and Individual and Family Plans",
+      "change_type": "restricted",
+      "severity": "HIGH",
+      "change_summary": "Access to Alunbrig/Zykadia for ALK-positive non-small cell lung cancer is now restricted for both Employer and Individual and Family Plans, requiring patients to first try Alecensa. This will create a new barrier to obtaining Alunbrig/Zykadia."
+    },
+    {
+      "date": "2024-07-01",
+      "section_changed": "Votrient (Employer Plans)",
+      "description": "Added preferred product step requirement through generic pazopanib for Employer Plans",
+      "change_type": "restricted",
+      "severity": "MEDIUM",
+      "change_summary": "Employer Plans now require patients to try generic pazopanib before Votrient, potentially impacting access for those who might benefit from Votrient directly."
+    },
+    {
+      "date": "2024-07-01",
+      "section_changed": "Braftovi (Melanoma, BRAF V600 mutation-positive, Employer Plans)",
+      "description": "Added preferred product step requirement through Tafinlar or Zelboraf on Employer plans",
+      "change_type": "restricted",
+      "severity": "MEDIUM",
+      "change_summary": "Employer Plans now mandate a step-through either Tafinlar or Zelboraf before Braftovi can be approved for BRAF V600 mutation-positive melanoma, which could delay access to Braftovi."
+    },
+    {
+      "date": "2024-07-01",
+      "section_changed": "Mektovi (Melanoma, BRAF V600 mutation-positive, Employer plans)",
+      "description": "Added preferred product step requirement through Cotellic or Mekinist for Employer plans",
+      "change_type": "restricted",
+      "severity": "MEDIUM",
+      "change_summary": "For BRAF V600 mutation-positive melanoma patients on Employer Plans, Mektovi now requires a prior trial of Cotellic or Mekinist, introducing a new step in the treatment pathway."
+    },
+    {
+      "date": "2024-07-01",
+      "section_changed": "Bosulif (Chronic Myeloid Leukemia (CML), Philadelphia Chromosome Positive)",
+      "description": "Updated preferred product criteria to add Scemblix and Tasigna as step requirement options, Updated preferred product step requirement exceptions",
+      "change_type": "expanded",
+      "severity": "MEDIUM",
+      "change_summary": "The preferred product criteria for Bosulif in CML have been updated to include Scemblix and Tasigna as step requirement options, offering more flexibility for prescribers. Exceptions to these requirements have also been updated, potentially easing access for some patients."
+    },
+    {
+      "date": "2024-07-01",
+      "section_changed": "Gleevec",
+      "description": "Updated preferred product step through generic imatinib requirement criteria",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "The criteria for the preferred product step-through generic imatinib for Gleevec have been updated, which might modify specific conditions or exemptions for its use without a major shift in access."
+    },
+    {
+      "date": "2024-07-01",
+      "section_changed": "Iclusig (Chronic Myeloid Leukemia, Philadelphia Chromosome Positive)",
+      "description": "Updated preferred product criteria to add Scemblix and Tasigna as step requirement options, Updated step requirement from requiring “ONE” to requiring “TWO” preferred products for Employer and Individual and Plans, Updated exceptions to the step requirement for Employer plans and Individual and Family Plans",
+      "change_type": "restricted",
+      "severity": "HIGH",
+      "change_summary": "For CML, Iclusig's preferred product criteria now allow Scemblix and Tasigna as options, but critically, the policy doubles the number of required preferred products from 'ONE' to 'TWO' for Employer and Individual and Family Plans, significantly restricting access. Exceptions to this new requirement were also updated."
+    },
+    {
+      "date": "2024-07-01",
+      "section_changed": "Iclusig (Acute Lymphoblastic Leukemia, Philadelphia Chromosome Positive)",
+      "description": "Added preferred product step requirement through generic imatinib or Sprycel for Iclusig",
+      "change_type": "restricted",
+      "severity": "MEDIUM",
+      "change_summary": "A new step requirement has been added for Iclusig in ALL, mandating a prior trial of generic imatinib or Sprycel, which may delay access for patients."
+    },
+    {
+      "date": "2024-07-01",
+      "section_changed": "Scemblix (Chronic Myeloid Leukemia (CML), Philadelphia Chromosome Positive, Employer Plans)",
+      "description": "Removed Scemblix preferred product step requirement on Employer Plans",
+      "change_type": "expanded",
+      "severity": "MEDIUM",
+      "change_summary": "For Employer Plans, the Scemblix preferred product step requirement has been removed, potentially easing access for patients with CML."
+    },
+    {
+      "date": "2024-07-01",
+      "section_changed": "Scemblix (Chronic Myeloid Leukemia (CML), Philadelphia Chromosome Positive, Individual and Family Plans)",
+      "description": "Updated step requirement from requiring “ONE” to requiring “TWO” preferred products for Individual and Plans, Updated exceptions to the step requirement for Individual and Family Plans",
+      "change_type": "restricted",
+      "severity": "HIGH",
+      "change_summary": "For Individual and Family Plans, the step requirement for Scemblix in CML has been increased from one to two preferred products, significantly restricting access. Exceptions were also updated for this plan type."
+    },
+    {
+      "date": "2024-07-01",
+      "section_changed": "Tasigna (Chronic Myeloid Leukemia (CML), Philadelphia Chromosome Positive)",
+      "description": "Updated exceptions to the step requirement for Employer and Individual and Family Plans",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "The exceptions to the step requirement for Tasigna in CML have been updated for both Employer and Individual and Family Plans, which could subtly impact specific patient access scenarios."
+    },
+    {
+      "date": "2024-08-01",
+      "section_changed": "Tecentriq (Non-Small Cell Lung Cancer – Advanced or Metastatic)",
+      "description": "Updated Tecentriq preferred product criteria: changed “initial therapy” to “first-line therapy”; added “patient has a performance status of 3” as an exception to the preferred product Keytruda step requirement",
+      "change_type": "expanded",
+      "severity": "MEDIUM",
+      "change_summary": "The preferred product criteria for Tecentriq have been updated for clarity. More importantly, an exception has been added for patients with a performance status of 3 to bypass the Keytruda step requirement, potentially easing access for these specific patients."
+    },
+    {
+      "date": "2024-09-01",
+      "section_changed": "Pomalyst",
+      "description": "Removed Pomalyst preferred product criteria requirement.",
+      "change_type": "expanded",
+      "severity": "HIGH",
+      "change_summary": "The preferred product criteria requirement for Pomalyst has been entirely removed, which will significantly ease patient access to this medication."
+    },
+    {
+      "date": "2024-10-15",
+      "section_changed": "Anktiva (Employer Plans and Individual and Family Plans)",
+      "description": "Added Anktiva preferred product criteria requirement for Employer Plans and Individual and Family Plans",
+      "change_type": "restricted",
+      "severity": "HIGH",
+      "change_summary": "New preferred product criteria have been added for Anktiva for both Employer and Individual and Family Plans, introducing new restrictions to access this medication."
+    },
+    {
+      "date": "2024-10-15",
+      "section_changed": "Besremi",
+      "description": "Updated from “Employer Plans and” to “Employer Plans and Individual and Family Plans”",
+      "change_type": "expanded",
+      "severity": "LOW",
+      "change_summary": "The policy for Besremi has been administratively updated to explicitly include Individual and Family Plans, clarifying and potentially expanding the scope of its coverage."
+    },
+    {
+      "date": "2024-10-15",
+      "section_changed": "Docivyx (Employer Plans and Individual and Family Plans)",
+      "description": "Added Docivyx preferred product criteria requirement for Employer Plans and Individual and Family Plans",
+      "change_type": "restricted",
+      "severity": "HIGH",
+      "change_summary": "New preferred product criteria have been added for Docivyx, creating a new restriction on access for both Employer and Individual and Family Plans."
+    },
+    {
+      "date": "2024-10-15",
+      "section_changed": "Yonsa",
+      "description": "Added “Prostate Cancer – Metastatic, Castration-Resistant” to the preferred product criteria for Employer Plans and Individual and Family Plans",
+      "change_type": "added",
+      "severity": "MEDIUM",
+      "change_summary": "The preferred product criteria for Yonsa now explicitly include its use for 'Prostate Cancer – Metastatic, Castration-Resistant' for both Employer and Individual and Family Plans, clarifying and formalizing access for this specific indication."
+    },
+    {
+      "date": "2024-10-15",
+      "section_changed": "Sandostatin LAR Depot (Employer Plans and Individual and Family Plan)",
+      "description": "Removed criteria for Sandostatin LAR Depot for Employer Plans and Individual and Family Plan",
+      "change_type": "expanded",
+      "severity": "HIGH",
+      "change_summary": "All preferred product criteria for Sandostatin LAR Depot have been removed for both Employer and Individual and Family Plans, significantly easing patient access to this medication."
+    },
+    {
+      "date": "2025-01-01",
+      "section_changed": "Keytruda (Cigna Pathwell Specialty Drug List Plans)",
+      "description": "Added Keytruda preferred product criteria requirement for Cigna Pathwell Specialty Drug List Plans.",
+      "change_type": "restricted",
+      "severity": "MEDIUM",
+      "change_summary": "For Cigna Pathwell Specialty Drug List Plans, new preferred product criteria have been added for Keytruda, introducing restrictions to its access."
+    },
+    {
+      "date": "2025-01-01",
+      "section_changed": "Lupron Depot (Employer Plans and Individual and Family Plans)",
+      "description": "Added Lupron Depot preferred product criteria for Employer Plans and Individual and Family Plans.",
+      "change_type": "restricted",
+      "severity": "HIGH",
+      "change_summary": "New preferred product criteria for Lupron Depot have been added for both Employer and Individual and Family Plans, establishing new restrictions on its access."
+    },
+    {
+      "date": "2025-01-01",
+      "section_changed": "Onivyde (Employer Plans and Individual and Family Plans)",
+      "description": "Added Onivyde preferred product criteria for Employer Plans and Individual and Family Plans.",
+      "change_type": "restricted",
+      "severity": "HIGH",
+      "change_summary": "New preferred product criteria for Onivyde have been implemented for Employer and Individual and Family Plans, creating new access restrictions for this medication."
+    },
+    {
+      "date": "2025-01-01",
+      "section_changed": "Opdivo (Cigna Pathwell Specialty Drug List Plans)",
+      "description": "Added Opdivo preferred product criteria requirement for Cigna Pathwell Specialty Drug List Plans.",
+      "change_type": "restricted",
+      "severity": "MEDIUM",
+      "change_summary": "For Cigna Pathwell Specialty Drug List Plans, new preferred product criteria have been added for Opdivo, introducing restrictions to its access."
+    },
+    {
+      "date": "2025-01-01",
+      "section_changed": "Orgovyx (Individual and Family Plans)",
+      "description": "Updated from “Trial of, contraindication, or intolerance to ONE of the following: Eligard [may require prior authorization], Firmagon [may require prior authorization], Lupron Depot [may require prior authorization], Trelstar [may require prior authorization]” to “Patient has tried ONE of the following: Eligard [may require prior authorization], Firmagon [may require prior authorization], Trelstar [may require prior authorization” for Individual and Family Plans.",
+      "change_type": "restricted",
+      "severity": "MEDIUM",
+      "change_summary": "For Orgovyx, the preferred product step requirement for Individual and Family Plans has been updated, removing Lupron Depot as a trial option. This narrows the available pathways to obtain Orgovyx for this patient group, potentially increasing access hurdles."
+    },
+    {
+      "date": "2025-01-01",
+      "section_changed": "Vectibix (Cigna Pathwell Specialty Drug List Plans)",
+      "description": "Added Vectibix preferred product criteria requirement for Cigna Pathwell Specialty Drug List Plans.",
+      "change_type": "restricted",
+      "severity": "MEDIUM",
+      "change_summary": "For Cigna Pathwell Specialty Drug List Plans, new preferred product criteria have been added for Vectibix, creating new restrictions on its access."
+    },
+    {
+      "date": "2025-01-01",
+      "section_changed": "Votrient (Individual and Family Plans)",
+      "description": "Added Votrient preferred product criteria for Individual and Family Plans.",
+      "change_type": "restricted",
+      "severity": "MEDIUM",
+      "change_summary": "New preferred product criteria for Votrient have been introduced for Individual and Family Plans, creating new access restrictions for this medication."
+    },
+    {
+      "date": "2024-12-05",
+      "section_changed": "Ibrance",
+      "description": "Added “Patient will be using Ibrance in combination with Itovebi”",
+      "change_type": "added",
+      "severity": "LOW",
+      "change_summary": "A specific condition for Ibrance approval has been added, requiring its use in combination with Itovebi, clarifying the policy for this particular treatment regimen."
+    },
+    {
+      "date": "2025-01-15",
+      "section_changed": "Scemblix",
+      "description": "Added “Patient has newly diagnosed disease” option under generic imatinib criteria",
+      "change_type": "expanded",
+      "severity": "LOW",
+      "change_summary": "An option for approval has been added under the generic imatinib criteria for Scemblix, allowing patients with newly diagnosed disease to potentially access Scemblix through this pathway."
+    },
+    {
+      "date": "2025-01-01",
+      "section_changed": "Bosulif (Employer Plans)",
+      "description": "Updated from ‘Sprycel [may require prior authorization]’ to ‘generic dasatinib’; Updated from ‘Note: Prior use of Gleevec or Phyrago (dasatinib) counts.’ to ‘Note: Prior use of Gleevec (imatinib), Phyrago (dasatinib), or Sprycel (dasatinib) counts.’",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "For Employer Plans, the Bosulif criteria were updated to specify 'generic dasatinib' instead of 'Sprycel,' and a note regarding prior use was clarified to include Sprycel, which are minor administrative adjustments."
+    },
+    {
+      "date": "2025-01-01",
+      "section_changed": "Bosulif (Individual and Family Plans)",
+      "description": "Added ‘generic dasatinib or’ to ‘Sprycel [may require prior authorization]’",
+      "change_type": "expanded",
+      "severity": "LOW",
+      "change_summary": "For Individual and Family Plans, the Bosulif criteria now explicitly include 'generic dasatinib' as an alternative to Sprycel, providing more options for patients to meet the step requirement."
+    },
+    {
+      "date": "2025-01-01",
+      "section_changed": "Keytruda",
+      "description": "Updated preferred product criteria from “Cigna Pathwell Specialty Drug List Plans” to “Employer Plans and Individual and Family Plans”; Updated from “Tumor is tumor mutational burden-high (TMB-H) [≥ 10 mutations/megabase]” to “Tumor is tumor mutational burden-high (TMB-H) [≥ 10 mutations/megabase] ”; Added patient has recurrent or metastatic disease, tumor is programmed death-ligand 1 positive (combined positive score [CPS] ≥ 1), and medication is used as subsequent therapy as new option for approval.",
+      "change_type": "expanded",
+      "severity": "MEDIUM",
+      "change_summary": "Keytruda's preferred product criteria have been expanded to apply to Employer and Individual and Family Plans. Additionally, a new approval pathway has been added for patients with recurrent or metastatic disease who are PD-L1 positive and using Keytruda as subsequent therapy, potentially broadening access."
+    },
+    {
+      "date": "2025-01-01",
+      "section_changed": "Iclusig (Employer Plans)",
+      "description": "Updated from ‘Sprycel [may require prior authorization]’ to ‘generic dasatinib’; Updated from ‘Note: Prior use of Gleevec or Phyrago (dasatinib) counts.’ to ‘Note: Prior use of Gleevec (imatinib), Phyrago (dasatinib), or Sprycel (dasatinib) counts.’",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "For Employer Plans, the Iclusig criteria were administratively updated to specify 'generic dasatinib' instead of 'Sprycel' and the prior use note was clarified to include Sprycel."
+    },
+    {
+      "date": "2025-01-01",
+      "section_changed": "Iclusig (Individual and Family Plans)",
+      "description": "Added ‘generic dasatinib’ or’ to ‘Sprycel [may require prior authorization]’",
+      "change_type": "expanded",
+      "severity": "LOW",
+      "change_summary": "For Individual and Family Plans, the Iclusig criteria now explicitly include 'generic dasatinib' as an alternative to Sprycel, providing more options for patients to meet the step requirement."
+    },
+    {
+      "date": "2025-01-01",
+      "section_changed": "Lanreotide acetate (by Cipla)",
+      "description": "Added “Effective 1/1/2025 through 2/15/2025” to criteria",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "The criteria for Lanreotide acetate (by Cipla) have been time-limited, indicating they will be effective only from January 1, 2025, through February 15, 2025, suggesting a temporary coverage period."
+    },
+    {
+      "date": "2025-01-01",
+      "section_changed": "Opdivo",
+      "description": "Updated preferred product criteria from “Cigna Pathwell Specialty Drug List Plans” to “Employer Plans and Individual and Family Plans”; Added patient has recurrent or metastatic non-keratinizing disease and medication is used for subsequent therapy as new option for approval",
+      "change_type": "expanded",
+      "severity": "MEDIUM",
+      "change_summary": "Opdivo's preferred product criteria have been expanded to apply to Employer and Individual and Family Plans, extending beyond just Cigna Pathwell. A new approval pathway is also available for patients with recurrent or metastatic non-keratinizing disease when Opdivo is used as subsequent therapy, potentially increasing access."
+    },
+    {
+      "date": "2025-01-01",
+      "section_changed": "Scemblix (Individual and Family Plans)",
+      "description": "Updated from ‘Trial of, contraindication, significant intolerance to Sprycel’ to ‘Trial of, contraindication, significant intolerance to generic dasatinib or Sprycel’",
+      "change_type": "expanded",
+      "severity": "LOW",
+      "change_summary": "For Individual and Family Plans, the Scemblix criteria now include 'generic dasatinib' as an alternative to Sprycel for step-through requirements, providing additional options for patients."
+    },
+    {
+      "date": "2025-01-01",
+      "section_changed": "Sprycel (Employer Plans)",
+      "description": "Added preferred product preferencing criteria for Employer Plans",
+      "change_type": "restricted",
+      "severity": "MEDIUM",
+      "change_summary": "New preferred product preferencing criteria have been added for Sprycel for Employer Plans, introducing new requirements that patients must meet for coverage."
+    },
+    {
+      "date": "2025-01-01",
+      "section_changed": "Tasigna (Employer Plans)",
+      "description": "Updated from ‘Sprycel [may require prior authorization]’ to ‘generic dasatinib’; Updated from ‘Note: Prior use of Gleevec or Phyrago (dasatinib) counts.’ to ‘Note: Prior use of Gleevec (imatinib), Phyrago (dasatinib), or Sprycel (dasatinib) counts.’",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "For Employer Plans, the Tasigna criteria were administratively updated to specify 'generic dasatinib' instead of 'Sprycel' and the prior use note was clarified to include Sprycel."
+    },
+    {
+      "date": "2025-01-01",
+      "section_changed": "Tasigna (Individual and Family Plans)",
+      "description": "Added ‘generic dasatinib or’ to ‘Sprycel [may require prior authorization]’",
+      "change_type": "expanded",
+      "severity": "LOW",
+      "change_summary": "For Individual and Family Plans, the Tasigna criteria now explicitly include 'generic dasatinib' as an alternative to Sprycel, offering more options for patients to meet the step requirement."
+    },
+    {
+      "date": "2025-01-01",
+      "section_changed": "Vectibix",
+      "description": "Added “According to the prescriber, patient lives in high endemic rates of alpha-gal” or “patient has known alpha-gal positivity”",
+      "change_type": "expanded",
+      "severity": "LOW",
+      "change_summary": "New conditions for Vectibix approval have been added, specifically for patients residing in areas with high alpha-gal endemic rates or with known alpha-gal positivity, providing a new pathway for access in these specific cases."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Abraxane intravenous infusion",
+      "description": "Added “All Other Conditions. Approve Abraxane intravenous infusion if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Abraxane intravenous infusion, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Akeega",
+      "description": "Added “All Other Conditions. Approve Akeega if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Akeega, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Alunbrig",
+      "description": "Added “All Other Conditions. Approve Alunbrig if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Alunbrig, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Anktiva",
+      "description": "Added “All Other Conditions. Approve Anktiva if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Anktiva, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Augtyro",
+      "description": "Added “All Other Conditions. Approve Augtyro if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Augtyro, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Besremi",
+      "description": "Removed, for polycythemia vera, Pegasys as an alternative option; Added “Documentation provided that the patient has:” to polycythemia vera criteria; Added “All Other Conditions. Approve Besremi if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "restricted",
+      "severity": "MEDIUM",
+      "change_summary": "For Besremi, Pegasys has been removed as an alternative option for polycythemia vera, potentially narrowing treatment pathways. Additionally, administrative clarification about required documentation was added, along with a boilerplate 'All Other Conditions' statement."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Bosulif",
+      "description": "Added “All Other Conditions. Approve Bosulif if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Bosulif, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Braftovi",
+      "description": "Added “All Other Conditions. Approve Braftovi if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Braftovi, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Fruzaqla",
+      "description": "Added “All Other Conditions. Approve Fruzaqla if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Fruzaqla, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Fusilev",
+      "description": "Removed criteria for Fusilev.",
+      "change_type": "expanded",
+      "severity": "HIGH",
+      "change_summary": "All specific criteria for Fusilev have been removed, which significantly simplifies and broadens patient access to this medication."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Herceptin",
+      "description": "Removed “Currently receiving Herceptin”",
+      "change_type": "restricted",
+      "severity": "MEDIUM",
+      "change_summary": "The 'Currently receiving Herceptin' exception has been removed, meaning patients already on Herceptin will now need to meet the standard approval criteria, potentially disrupting continuity of care."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Herceptin Hylecta",
+      "description": "Updated from “Trial of AND cannot continue to use the alternative(s) due to a formulation difference in the inactive ingredient(s) which, according to the prescriber, would result in a significant allergy or serious adverse reaction to ONE of the following:Kanjinti (trastuzumab-anns) [may require prior authorization], Ogivri (trastuzumab-dkst) [may require prior authorization], Trazimera (trastuzumab-qyyp) [may require prior authorization]” to “Trial of, contraindication, or intolerance to ONE of the following: Kanjinti (trastuzumab-anns) [may require prior authorization], Ogivri (trastuzumab-dkst) [may require prior authorization], Trazimera (trastuzumab-qyyp) [may require prior authorization]”; Updated from “Unable to obtain or maintain intravenoud access” to “Patient is unable to obtain or maintain intravenous access”",
+      "change_type": "expanded",
+      "severity": "MEDIUM",
+      "change_summary": "The criteria for Herceptin Hylecta have been expanded, making it easier for patients to qualify by changing the requirement from a specific formulation-based adverse reaction to a broader 'contraindication or intolerance' to alternatives. A minor wording clarification was also made regarding intravenous access."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Herzuma",
+      "description": "Removed “Currently receiving Herzuma”",
+      "change_type": "restricted",
+      "severity": "MEDIUM",
+      "change_summary": "The 'Currently receiving Herzuma' exception has been removed, meaning patients already on Herzuma will now need to meet the standard approval criteria, potentially disrupting continuity of care."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Ibrance",
+      "description": "Added “For premenopausal patients using in combination with fulvestrant as subsequent therapy (not initial therapy), approve if the patient has tried Verzenio”; Added “All Other Conditions. Approve Ibrance if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "restricted",
+      "severity": "MEDIUM",
+      "change_summary": "A new restriction has been added for premenopausal patients using Ibrance in combination with fulvestrant as subsequent therapy, requiring a prior trial of Verzenio. A boilerplate statement was also added regarding general Oncology Medications criteria."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Iclusig",
+      "description": "Added “All Other Conditions. Approve Iclusig if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Iclusig, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Jemperli (Mismatch Repair Deficient (dMMR) or Microsatellite Instability-High (MSI-H) Solid Tumors – Monotherapy)",
+      "description": "Added, for Mismatch Repair Deficient (dMMR) or Microsatellite Instability-High (MSI-H) Solid Tumors – Monotherapy, “Note: Examples of solid tumors include ampullary adenocarcinoma, biliary tract cancer, breast cancer, esophageal and esophagogastric junction cancer, gastric cancer, hepatocellular cancer, and ovarian cancer.”; Added “All Other Conditions (e.g., rectal cancer). Approve Jemperli if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "Administrative notes have been added to Jemperli's criteria, providing examples of solid tumors for clarification and a boilerplate statement for approval under 'All Other Conditions' if general Oncology Medications criteria are met."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Keytruda",
+      "description": "Added “All Other Conditions. Approve Keytruda if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Keytruda, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Khapzory",
+      "description": "Updated from “Inability to obtain leucovorin injection due to a documented drug shortage (Food and Drug Administration [FDA] Drug Shortage database or American Society of Health-Systems Pharmacists [ASHP] Drug Shortage list” to “Meets ONE of the following: Patient has tried one generic levoleucovorin calcium injection or generic leucovorin injection; If the patient has already started on therapy with Khapzory, patient has tried generic levoleucovorin calcium injection.”",
+      "change_type": "restricted",
+      "severity": "HIGH",
+      "change_summary": "The criteria for Khapzory have been significantly restricted, replacing the drug shortage exception with a requirement to first try generic levoleucovorin calcium or generic leucovorin injection, which could severely impact access for patients unable to tolerate generics."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Krazati",
+      "description": "Added “All Other Conditions. Approve Krazati if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Krazati, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Lanreotide acetate (by Cipla)",
+      "description": "Removed criteria for lanreotide acetate (by Cipla)",
+      "change_type": "expanded",
+      "severity": "HIGH",
+      "change_summary": "All specific criteria for lanreotide acetate (by Cipla) have been removed, which significantly simplifies and broadens patient access to this medication."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Lupron Depot 7.5 mg, 22.5 mg, 30 mg, 45 mg",
+      "description": "All Other Conditions. Approve Lupron Depot 7.5 mg, 22.5 mg, 30 mg, 45 mg if the patient meets the Oncology Medications criteria above the table",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Lupron Depot (all specified dosages), clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Mektovi",
+      "description": "Added “All Other Conditions. Approve Mektovi if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Mektovi, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Nilandron",
+      "description": "Removed “trial of, contraindication, or intolerance to ONE of the following: Bicalutamide, Flutamide”",
+      "change_type": "expanded",
+      "severity": "MEDIUM",
+      "change_summary": "The requirement to first try Bicalutamide or Flutamide for Nilandron has been removed, making it easier for patients to access Nilandron directly."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Orgovyx",
+      "description": "Added to criteria “For Prostate Cancer”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A clarification has been added to Orgovyx's criteria, explicitly stating 'For Prostate Cancer,' which helps define the scope of the policy for this medication."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Onivyde",
+      "description": "Added “All Other Conditions. Approve Onivyde if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Onivyde, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Ontruzant",
+      "description": "Removed “Currently receiving Ontruzant”",
+      "change_type": "restricted",
+      "severity": "MEDIUM",
+      "change_summary": "The 'Currently receiving Ontruzant' exception has been removed, meaning patients already on Ontruzant will now need to meet the standard approval criteria, potentially disrupting continuity of care."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Opdivo",
+      "description": "Added “All Other Conditions. Approve Opdivo if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Opdivo, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Orgovyx",
+      "description": "Added “All Other Conditions. Approve Orgovyx if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Orgovyx, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Paclitaxel albumin-bound intravenous infusion",
+      "description": "Added “All Other Conditions. Approve paclitaxel albumin-bound intravenous infusion if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for paclitaxel albumin-bound intravenous infusion, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Provenge",
+      "description": "Added “All Other Conditions. Approve Provenge if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Provenge, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Scemblix",
+      "description": "For the exception to the requirement of a trial of Sprycel, the requirement that the patient has tried at least “two” other tyrosine kinase inhibitors for CML was changed to at least “one” other tyrosine kinase inhibitor for CML.; Added “All Other Conditions. Approve Scemblix if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "expanded",
+      "severity": "MEDIUM",
+      "change_summary": "For Scemblix, an exception to the Sprycel trial requirement has been expanded, reducing the prerequisite from two other tyrosine kinase inhibitors to one, which eases access. A boilerplate 'All Other Conditions' statement was also added."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Talzenna",
+      "description": "Updated from “For BRCA-mutated Prostate Cancer, ONE of the following: Documented trial of, contraindication, intolerance to Lynparza (olaparib) [may require prior authorization], Currently receiving Talzenna” to “For BRCA-mutated prostate cancer, documented trial of, contraindication, intolerance to Lynparza (Olaparib) [may require prior authorization], Patient has a homologous recombination repair (HHR) mutation OTHER THAN a BRCA-mutation (i.e., patient does not have a BRCA mutation), Currently receiving Talzenna”; Added “All Other Conditions. Approve Talzenna if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "expanded",
+      "severity": "MEDIUM",
+      "change_summary": "The criteria for Talzenna in BRCA-mutated prostate cancer have been updated to also include patients with homologous recombination repair (HHR) mutations other than BRCA, thereby expanding the eligible patient population. A boilerplate statement for 'All Other Conditions' was also added."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Tasigna",
+      "description": "Added “All Other Conditions. Approve Tasigna if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Tasigna, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Tecentriq",
+      "description": "Added “All Other Conditions. Approve Tecentriq if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Tecentriq, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Vectibix",
+      "description": "Added “All Other Conditions. Approve Vectibix if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Vectibix, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Yonsa",
+      "description": "Added “All Other Conditions. Approve Yonsa if the patient meets the Oncology Medications criteria above the table”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A boilerplate statement has been added for Yonsa, clarifying that approval under 'All Other Conditions' is contingent on meeting the general Oncology Medications criteria, standardizing policy application."
+    },
+    {
+      "date": "2025-05-15",
+      "section_changed": "Alunbrig",
+      "description": "Updated from “Patient is currently receiving Alunbrig” to “Patient has already been started on therapy with Alunbrig”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "The wording for Alunbrig criteria has been administratively updated from 'patient is currently receiving' to 'patient has already been started on therapy with,' clarifying the language without changing the policy's intent."
+    },
+    {
+      "date": "2025-05-15",
+      "section_changed": "Boruzu",
+      "description": "Added criteria for Boruzu",
+      "change_type": "added",
+      "severity": "MEDIUM",
+      "change_summary": "New criteria have been added for Boruzu, establishing the conditions for its coverage and access within the policy, meaning it is now covered but with specific rules."
+    },
+    {
+      "date": "2025-05-15",
+      "section_changed": "Lupron Depot",
+      "description": "Removed criteria for Lupron Depot.",
+      "change_type": "expanded",
+      "severity": "HIGH",
+      "change_summary": "All specific criteria for Lupron Depot have been removed, which significantly simplifies and broadens patient access to this medication."
+    },
+    {
+      "date": "2025-04-15",
+      "section_changed": "Tecentriq",
+      "description": "Removed criteria for Tecentriq (Effective 4/15/2025)",
+      "change_type": "expanded",
+      "severity": "HIGH",
+      "change_summary": "All specific criteria for Tecentriq have been removed, effective April 15, 2025, which significantly simplifies and broadens patient access to this medication."
+    },
+    {
+      "date": "2025-06-15",
+      "section_changed": "Afinitor",
+      "description": "Removed Afinitor criteria",
+      "change_type": "expanded",
+      "severity": "HIGH",
+      "change_summary": "All specific criteria for Afinitor have been removed, which significantly simplifies and broadens patient access to this medication."
+    },
+    {
+      "date": "2025-06-15",
+      "section_changed": "Bosulif (Employer Plans, Chronic Myeloid Leukemia (CML), Philadelphia Chromosome Positive)",
+      "description": "Updated from “For Chronic Myeloid Leukemia (CML), Philadelphia Chromosome Positive, documentation of ONE the following:Trial of, contraindication, or significant intolerance to ONE of the following: Generic dasatinib, Generic imatinib, Scemblix [may require prior authorization], Tasigna [may require prior authorization] Note: Prior use of Gleevec (imatinib), Phyrago (dasatinib), or Sprycel (dasatinib) counts” to “For Chronic Myeloid Leukemia (CML), Philadelphia Chromosome Positive, ONE the following: Trial of, contraindication, or significant intolerance to ONE of the following: dasatinib, imatinib, Danziten [may require prior authorization], Imkeldi [may require prior authorization], Scemblix [may require prior authorization], Tasigna [may require prior authorization]Note: Prior use of brand Gleevec, Phyrago, or Sprycel counts.”; Added “Patient has a history of a serious, chronic lung disease or has had or is at risk of pleural effusion; Note: Examples of lung disease are pulmonary arterial hypertension and interstitial pneumonitis.”; Added Danziten, Imkeldi to “Patient has a resistant mutation” criteria",
+      "change_type": "expanded",
+      "severity": "MEDIUM",
+      "change_summary": "For Bosulif (Employer Plans for CML), the criteria have been expanded by adding Danziten and Imkeldi as step requirement options and including a new exception for patients with a history of serious chronic lung disease or risk of pleural effusion, which should ease access for some. Additionally, Danziten and Imkeldi are now recognized under resistant mutation criteria."
+    },
+    {
+      "date": "2025-06-15",
+      "section_changed": "Bosulif (Individual and Family Plans, Chronic Myeloid Leukemia (CML), Philadelphia Chromosome Positive)",
+      "description": "Updated from “For Chronic Myeloid Leukemia (CML), Philadelphia Chromosome Positive, documentation of ONE the following: Trial of, contraindication, or significant intolerance to ONE of the following: generic imatinib [may require prior authorization], generic dasatinib or Sprycel [may require prior authorization] Note: Prior use of Gleevec (imatinib), Imkeldi, or Phyrago (dasatinib) counts” to “For Chronic Myeloid Leukemia (CML), Philadelphia Chromosome Positive, ONE the following: Trial of, contraindication, or significant intolerance to ONE of the following: imatinib [may require prior authorization], dasatinib or Sprycel [may require prior authorization] Note: Prior use of brand Gleevec, Imkeldi, or Phyrago also counts”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "For Bosulif (Individual and Family Plans for CML), the criteria have been administratively updated, changing 'generic imatinib' to 'imatinib' and 'generic dasatinib' to 'dasatinib' for consistency, with minor clarifications to the prior use note."
+    },
+    {
+      "date": "2025-06-15",
+      "section_changed": "Danziten",
+      "description": "Added Danziten criteria.",
+      "change_type": "added",
+      "severity": "MEDIUM",
+      "change_summary": "New criteria have been added for Danziten, establishing the conditions for its coverage and access within the policy, meaning it is now covered but with specific rules."
+    },
+    {
+      "date": "2025-06-15",
+      "section_changed": "Hercessi",
+      "description": "Added Hercessi criteria",
+      "change_type": "added",
+      "severity": "MEDIUM",
+      "change_summary": "New criteria have been added for Hercessi, establishing the conditions for its coverage and access within the policy, meaning it is now covered but with specific rules."
+    },
+    {
+      "date": "2025-06-15",
+      "section_changed": "Iclusig (Employer Plans)",
+      "description": "Updated CML criteria to add Danziten, Imkeldi as step options and to resistant mutation criteria, minor ALL criteria updates, and added new approval pathway for patients currently receiving Iclusig.",
+      "change_type": "expanded",
+      "severity": "MEDIUM",
+      "change_summary": "For Iclusig (Employer Plans), the criteria for CML have been expanded by adding Danziten and Imkeldi as options for the two-drug step requirement and to resistant mutation criteria. A significant change is the addition of a pathway for patients currently receiving Iclusig, which should ease continuity of care."
+    },
+    {
+      "date": "2025-06-15",
+      "section_changed": "Iclusig (Individual and Family Plans)",
+      "description": "CML criteria were administratively updated from generic to brand names, expanded by adding Danziten as a TKI example, and notably eased by removing the 'patient is at risk of bleeding' condition. The ALL criteria also received administrative updates for consistency.",
+      "change_type": "expanded",
+      "severity": "MEDIUM",
+      "change_summary": "For Iclusig (Individual and Family Plans), CML criteria were administratively updated from generic to brand names, expanded by adding Danziten as a TKI example, and notably eased by removing the 'patient is at risk of bleeding' condition. The ALL criteria also received administrative updates for consistency."
+    },
+    {
+      "date": "2025-06-15",
+      "section_changed": "Imkeldi",
+      "description": "Added Imkeldi criteria",
+      "change_type": "added",
+      "severity": "MEDIUM",
+      "change_summary": "New criteria have been added for Imkeldi, establishing the conditions for its coverage and access within the policy, meaning it is now covered but with specific rules."
+    },
+    {
+      "date": "2025-06-15",
+      "section_changed": "Scemblix (Individual and Family Plan, Chronic Myeloid Leukemia (CML), Philadelphia Chromosome Positive)",
+      "description": "Updated from “For Chronic Myeloid Leukemia (CML), Philadelphia Chromosome Positive, documentation of ONE of the following: Patient meets BOTH of the following: Patient meets ONE of the following:Trial of, contraindication, significant intolerance to generic imatinib Note: Prior use of Gleevec (imatinib) counts.” To “For Chronic Myeloid Leukemia (CML), Philadelphia Chromosome Positive, ONE of the following: Patient meets BOTH of the following:Patient meets ONE of the following: Trial of, contraindication, significant intolerance to imatinib Note: Prior use of brand Gleevec and Imkeldi also counts.”; Added Danziten to tyrosine kinase examples",
+      "change_type": "expanded",
+      "severity": "LOW",
+      "change_summary": "For Scemblix (Individual and Family Plan for CML), criteria were administratively updated from generic to brand imatinib and expanded to include Imkeldi in the prior use note and Danziten as a tyrosine kinase inhibitor example."
+    },
+    {
+      "date": "2025-06-15",
+      "section_changed": "Tasigna (Employer Group Plans, Chronic Myeloid Leukemia (CML), Philadelphia Chromosome Positive)",
+      "description": "Updated from “For Chronic Myeloid Leukemia (CML), Philadelphia Chromosome Positive, documentation of ONE of the following:Trial of, contraindication, significant intolerance to ONE of the following: generic dasatinib, generic imatinib Note: Prior use of Gleevec (imatinib), Phyrago (dasatinib), or Sprycel (dasatinib) counts.” To “For Chronic Myeloid Leukemia (CML), Philadelphia Chromosome Positive, ONE of the following: Trial of, contraindication, significant intolerance to ONE of the following: dasatinib, imatinib Note: Prior use of brand Gleevec, Phyrago, or Sprycel also counts.”",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "For Tasigna (Employer Group Plans for CML), criteria were administratively updated, changing 'generic dasatinib' and 'generic imatinib' to their brand-agnostic terms, and clarifying the prior use note for consistency."
+    },
+    {
+      "date": "2025-06-15",
+      "section_changed": "Tasigna (Individual and Family Plans, Chronic Myeloid Leukemia (CML), Philadelphia Chromosome Positive)",
+      "description": "Updated from “For Chronic Myeloid Leukemia (CML), Philadelphia Chromosome Positive, documentation of ONE of the following: Trial of, contraindication, significant intolerance to ONE of the following: generic imatinib [may require prior authorization], generic dasatinib or Sprycel [may require prior authorization] Note: Prior use of Gleevec (imatinib), or Phyrago (dasatinib) counts.” To “For Chronic Myeloid Leukemia (CML), Philadelphia Chromosome Positive, ONE of the following: Trial of, contraindication, significant intolerance to ONE of the following: imatinib [may require prior authorization], dasatinib or Sprycel [may require prior authorization] Note: Prior use of brand Gleevec, Imkeldi or Phyrago counts.”",
+      "change_type": "expanded",
+      "severity": "LOW",
+      "change_summary": "For Tasigna (Individual and Family Plans for CML), criteria were administratively updated from generic to brand imatinib and dasatinib, and expanded to include Imkeldi in the prior use note."
+    },
+    {
+      "date": "2025-06-15",
+      "section_changed": "Ziihera",
+      "description": "Added Ziihera criteria",
+      "change_type": "added",
+      "severity": "MEDIUM",
+      "change_summary": "New criteria have been added for Ziihera, establishing the conditions for its coverage and access within the policy, meaning it is now covered but with specific rules."
+    },
+    {
+      "date": "2025-07-01",
+      "section_changed": "Danziten",
+      "description": "Updated from “Patient meets ONE of the following: Patient is at risk of bleeding Note: An example of a patient with an increased risk of bleeding as if a patient has thrombocytopenia or is receiving a medication that inhibits platelet function or anticoagulants; Patient has a prolonged QT interval or is at risk of developing QT interval prolongation” to “Patient meets ONE of the following: Patient has a history of serious, chronic lung disease or has had or is at risk of pleural effusion; OR Note: Examples of lung disease are pulmonary arterial hypertension and interstitial pneumonitis; Patient is at risk of bleeding; OR Note: An example of a patient with an increased risk of bleeding is a patient with thrombocytopenia or with medication use that inhibits platelet function or anticoagulants.”",
+      "change_type": "expanded",
+      "severity": "MEDIUM",
+      "change_summary": "The approval criteria for Danziten have been updated, removing the 'prolonged QT interval' criterion and adding 'history of serious, chronic lung disease or risk of pleural effusion' as an alternative, which alters the patient population eligible for the drug, potentially expanding access for some."
+    },
+    {
+      "date": "2025-07-01",
+      "section_changed": "Opdivo Qvantig",
+      "description": "Added Opdivo Qvantig criteria",
+      "change_type": "added",
+      "severity": "MEDIUM",
+      "change_summary": "New criteria have been added for Opdivo Qvantig, establishing the conditions for its coverage and access within the policy, meaning it is now covered but with specific rules."
+    },
+    {
+      "date": "2025-07-01",
+      "section_changed": "Rituxan",
+      "description": "Removed “Currently receiving Rituxan”",
+      "change_type": "restricted",
+      "severity": "MEDIUM",
+      "change_summary": "The 'Currently receiving Rituxan' exception has been removed, meaning patients already on Rituxan will now need to meet the standard approval criteria, potentially disrupting continuity of care."
+    },
+    {
+      "date": "2025-07-01",
+      "section_changed": "Ziihera",
+      "description": "Added ‘may require prior authorization’ to: trastuzumab plus Perjeta, trastuzumab plus Tukysa",
+      "change_type": "restricted",
+      "severity": "MEDIUM",
+      "change_summary": "The criteria for Ziihera have been updated to add a 'may require prior authorization' requirement for specific combination therapies (trastuzumab plus Perjeta, and trastuzumab plus Tukysa), which introduces a new administrative hurdle."
+    },
+    {
+      "date": "2025-07-15",
+      "section_changed": "Anktiva",
+      "description": "No specific changes detailed in the provided text for this revision entry.",
+      "change_type": "admin",
+      "severity": "LOW",
+      "change_summary": "A revision for Anktiva is noted for July 15, 2025, but no specific changes in policy or access criteria are detailed in this document, suggesting a minor administrative update or placeholder."
+    }
+  ],
+  "leaderboard_entry": {
+    "payer": "Cigna",
+    "drug": "pembrolizumab",
+    "jcode": "J9271",
+    "policy_year": 2026,
+    "indication_breadth_score": 100.0,
+    "pa_burden_score": 65.0,
+    "step_therapy_score": 0.0,
+    "site_flexibility_score": 50.0,
+    "clinical_strictness_score": 100.0,
+    "overall_score": 63.8,
+    "overall_rank": 1,
+    "total_payers_ranked": 1,
+    "score_breakdown": {
+      "indication_breadth": "Cigna covers 3 normalized indications; the widest payer covers 3.",
+      "pa_burden": "Prior auth=True, 3 PA criteria, 0 continuation criteria, 0 exclusions.",
+      "step_therapy": "Step therapy requires roughly 3 preferred product(s) first.",
+      "site_flexibility": "Site-of-care statuses: ambulatory_infusion_center=not_mentioned, home_infusion=not_mentioned, hospital_outpatient=not_mentioned, physician_office=not_mentioned, restrictions_noted=False.",
+      "clinical_strictness": "Clinical strictness based on biomarker thresholds, ECOG language, prior treatment requirements, and 0 lab documentation criterion/criteria."
+    },
+    "scored_at": "2026-04-05T10:08:04+00:00"
+  },
+  "top_difference": null,
+  "chunk_count": 7,
+  "stage_timings": {
+    "pdf_extraction": 1.685,
+    "format_detection": 0.0,
+    "drug_filtering": 0.001,
+    "gemini_extraction": 37.079,
+    "jcode_normalization": 0.0,
+    "indication_normalization": 0.0,
+    "storage": 0.006,
+    "history_extraction": 126.471,
+    "scoring": 0.008
+  }
+}
